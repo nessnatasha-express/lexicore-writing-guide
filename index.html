@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,600;0,700;1,400&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f1f1f1;--panel:#ffffff;--ink:#0f0f0f;--mut:#666666;--line:#cfcfcf;--gold:#2b2b2b;--lapis:#0f0f0f;--chip:#e6e6e6;--mark:#c9c9c9;
+:root{--bg:#ffffff;--panel:#ffffff;--ink:#0f0f0f;--mut:#5f5f5f;--line:#dcdcdc;--gold:#2b2b2b;--lapis:#0f0f0f;--chip:#f3f3f3;--mark:#e2e2e2;
 --kino:#0f0f0f;--laith:#0f0f0f;--hassan:#0f0f0f;--ula:#0f0f0f;--x:#0f0f0f;--naqia:#0f0f0f;--bad:#6a6a6a;--good:#0f0f0f;
 --serif:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;--read:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;--ui:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0a0a0a;--panel:#151515;--ink:#ededed;--mut:#9b9b9b;--line:#2f2f2f;--gold:#d6d6d6;--lapis:#ededed;--chip:#202020;--mark:#4a4a4a;--kino:#ededed;--laith:#ededed;--hassan:#ededed;--ula:#ededed;--x:#ededed;--naqia:#ededed;--bad:#9b9b9b;--good:#ededed}}
@@ -98,7 +98,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
 
 <!-- ───────── Hub / voices / proof / kindle / mine ───────── -->
 <style>
-.hero{background:linear-gradient(135deg,var(--chip),var(--panel));border:1px solid var(--line);border-radius:18px;padding:22px 22px 18px;margin-bottom:18px}
+.hero{background:var(--chip);border:1px solid var(--line);border-radius:18px;padding:22px 22px 18px;margin-bottom:18px}
 .hero h2{font:700 clamp(22px,3.6vw,30px)/1.15 var(--serif);margin:0 0 6px}
 .spark{margin-top:14px;padding:14px 16px;border-radius:12px;background:var(--bg);border:1px dashed var(--line)}
 .spark .t{font-family:var(--read);font-size:15px;line-height:1.55}
@@ -239,6 +239,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
 <script src="content-a.js"></script>
 <script src="content-b.js"></script>
 <script src="content-c.js"></script>
+<script src="content-d.js"></script>
 <script>
 /* ═══════════ helpers ═══════════ */
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -246,8 +247,8 @@ const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"
 const rxEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const CHARS=["Kino","Laith","Hassan","Ula","X","Naqia"];
-const SECTIONS={lexicon:"Lexicon",tags:"Said & Tags",show:"Show, Don’t Tell",conflict:"Conflict",craft:"Grammar & Craft",dialogue:"Dialogue",canon:"Series Canon"};
-const TABS=[["start","Hub"],["lexicon","Lexicon"],["tags","Said & Tags"],["show","Show, Don’t Tell"],["conflict","Conflict"],["craft","Grammar & Craft"],["dialogue","Dialogue"],["voices","Voice Cards"],["canon","Series Canon"],["proof","Proof Pass"],["kindle","Kindle Preview"],["mine","My Codex"]];
+const SECTIONS={lexicon:"Lexicon",playbook:"Scene Playbooks",tags:"Said & Tags",show:"Show, Don’t Tell",conflict:"Conflict",craft:"Grammar & Craft",dialogue:"Dialogue",canon:"Series Canon"};
+const TABS=[["start","Hub"],["lexicon","Lexicon"],["tags","Said & Tags"],["show","Show, Don’t Tell"],["conflict","Conflict"],["craft","Grammar & Craft"],["dialogue","Dialogue"],["playbook","Scene Playbooks"],["voices","Voice Cards"],["canon","Series Canon"],["proof","Proof Pass"],["kindle","Kindle Preview"],["mine","My Codex"]];
 const DESC={
  lexicon:"A thesaurus built around your senses and feelings. Each card replaces a plain word with graded alternatives, then shows it in your characters’ voices. Tap a word to copy it; tap an example to copy the line.",
  tags:"Alternatives to he said / she said / I said, action beats, and dialogue punctuation. Your chapters are first person present, so the examples use “I say.”",
@@ -255,6 +256,7 @@ const DESC={
  conflict:"Words, ladders and prompts for friction: verbal, physical, silent and internal, plus seeds drawn from your cast.",
  craft:"Grammar, sentence structure and deep-POV technique for fiction, with before-and-after examples.",
  dialogue:"Subtext, speech fingerprints, oaths, banter and idioms: how each of your characters sounds out loud.",
+ playbook:"Write-ups for the scenes that are hardest to write: intimacy (touch, kissing, breath, release), anger and yelling, fear and screaming, and male / female and multi-POV feedback. Craft guidance in your narrators’ voices; you set the heat level.",
  canon:"Your spelling sheet, series rules, places, faiths and continuity watchlist, collected from your voice cards."};
 let RECENT=store.get("codex.recent",[]);
 let SAVED=new Set(store.get("codex.saved",[]));
@@ -343,6 +345,7 @@ function startView(){
     ${tile("conflict","Conflict","Conflict words, the escalation ladder, tension and power moves.",n("conflict")+" cards")}
     ${tile("craft","Grammar & Craft","Filter words, tense, rhythm, commas, dashes, pacing.",n("craft")+" cards")}
     ${tile("dialogue","Dialogue","Subtext, speech fingerprints, oaths, banter, idioms.",n("dialogue")+" cards")}
+    ${tile("playbook","Scene Playbooks","Intimacy, anger and yelling, fear and screaming, multi-POV and gender.",n("playbook")+" cards")}
     ${tile("voices","Voice Cards","Six POV profiles, a side-by-side comparison, and a guess-the-POV quiz.","6 voices")}
     ${tile("canon","Series Canon","Spelling sheet, rules, world, continuity watchlist.",n("canon")+" cards")}
     ${tile("proof","Proof Pass","Paste a passage: flags old spellings, filter words, adverbs, rhythm.","Interactive")}
