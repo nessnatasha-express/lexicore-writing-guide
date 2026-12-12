@@ -7,11 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,600;0,700;1,400&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#ffffff;--panel:#ffffff;--ink:#0f0f0f;--mut:#5f5f5f;--line:#dcdcdc;--gold:#2b2b2b;--lapis:#0f0f0f;--chip:#f3f3f3;--mark:#e2e2e2;
---kino:#0f0f0f;--laith:#0f0f0f;--hassan:#0f0f0f;--ula:#0f0f0f;--x:#0f0f0f;--naqia:#0f0f0f;--bad:#6a6a6a;--good:#0f0f0f;
---serif:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;--read:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;--ui:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0a0a0a;--panel:#151515;--ink:#ededed;--mut:#9b9b9b;--line:#2f2f2f;--gold:#d6d6d6;--lapis:#ededed;--chip:#202020;--mark:#4a4a4a;--kino:#ededed;--laith:#ededed;--hassan:#ededed;--ula:#ededed;--x:#ededed;--naqia:#ededed;--bad:#9b9b9b;--good:#ededed}}
-:root[data-theme=dark]{--bg:#0a0a0a;--panel:#151515;--ink:#ededed;--mut:#9b9b9b;--line:#2f2f2f;--gold:#d6d6d6;--lapis:#ededed;--chip:#202020;--mark:#4a4a4a;--kino:#ededed;--laith:#ededed;--hassan:#ededed;--ula:#ededed;--x:#ededed;--naqia:#ededed;--bad:#9b9b9b;--good:#ededed}
+:root{--bg:#ffffff;--panel:#ffffff;--ink:#0f0f0f;--mut:#5f5f5f;--line:#dcdcdc;--gold:#8a5a00;--lapis:#0f0f0f;--chip:#f3f3f3;--mark:#ffe58a;--onc:#ffffff;--kino:#c0392b;--laith:#b3600b;--hassan:#1f7a42;--ula:#7a3fc4;--x:#0e7c8c;--naqia:#8a6d00;--bad:#c0392b;--good:#1f7a42;--a-lexicon:#1f6fd1;--a-playbook:#c0392b;--a-tags:#7a3fc4;--a-show:#0e7c8c;--a-conflict:#b3600b;--a-craft:#1f7a42;--a-dialogue:#b8337f;--a-canon:#6b5b2e;--t0:#2b6cb0;--t1:#9a5b00;--t2:#c53030;--t3:#6b46c1;--serif:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;--read:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;--ui:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0a0a0a;--panel:#151515;--ink:#ededed;--mut:#9b9b9b;--line:#2f2f2f;--gold:#e2b95a;--lapis:#ededed;--chip:#202020;--mark:#6b5a10;--onc:#0a0a0a;--kino:#ff7a66;--laith:#f0a043;--hassan:#6fcf8c;--ula:#b799f2;--x:#4fcfdd;--naqia:#e6c24f;--bad:#ff8a80;--good:#7fd69a;--a-lexicon:#6aa8ff;--a-playbook:#ff7a66;--a-tags:#b799f2;--a-show:#4fcfdd;--a-conflict:#f0a043;--a-craft:#6fcf8c;--a-dialogue:#f08ac0;--a-canon:#d9c36a;--t0:#7db3ff;--t1:#f0b84a;--t2:#ff8a80;--t3:#b79af2;}}
+:root[data-theme=dark]{--bg:#0a0a0a;--panel:#151515;--ink:#ededed;--mut:#9b9b9b;--line:#2f2f2f;--gold:#e2b95a;--lapis:#ededed;--chip:#202020;--mark:#6b5a10;--onc:#0a0a0a;--kino:#ff7a66;--laith:#f0a043;--hassan:#6fcf8c;--ula:#b799f2;--x:#4fcfdd;--naqia:#e6c24f;--bad:#ff8a80;--good:#7fd69a;--a-lexicon:#6aa8ff;--a-playbook:#ff7a66;--a-tags:#b799f2;--a-show:#4fcfdd;--a-conflict:#f0a043;--a-craft:#6fcf8c;--a-dialogue:#f08ac0;--a-canon:#d9c36a;--t0:#7db3ff;--t1:#f0b84a;--t2:#ff8a80;--t3:#b79af2;}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.6 var(--ui)}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -60,9 +58,19 @@ main#view:focus{outline:none}main#view{max-width:1180px;margin:0 auto;padding:18
 .chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer}
 .chip:hover{background:var(--chip)}
 .chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.c-kino.on{background:var(--kino);border-color:var(--kino);color:var(--onc)}.chip.c-laith.on{background:var(--laith);border-color:var(--laith);color:var(--onc)}.chip.c-hassan.on{background:var(--hassan);border-color:var(--hassan);color:var(--onc)}.chip.c-ula.on{background:var(--ula);border-color:var(--ula);color:var(--onc)}.chip.c-x.on{background:var(--x);border-color:var(--x);color:var(--onc)}.chip.c-naqia.on{background:var(--naqia);border-color:var(--naqia);color:var(--onc)}
+.chip.c-kino{border-color:color-mix(in srgb,var(--kino) 55%,var(--line))}.chip.c-laith{border-color:color-mix(in srgb,var(--laith) 55%,var(--line))}.chip.c-hassan{border-color:color-mix(in srgb,var(--hassan) 55%,var(--line))}.chip.c-ula{border-color:color-mix(in srgb,var(--ula) 55%,var(--line))}.chip.c-x{border-color:color-mix(in srgb,var(--x) 55%,var(--line))}.chip.c-naqia{border-color:color-mix(in srgb,var(--naqia) 55%,var(--line))}
 .count{color:var(--mut);font-size:13px;margin:8px 0 12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,370px),1fr));gap:14px;align-items:start}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 15px 13px;position:relative}
+.card{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--acc,var(--line));border-radius:14px;padding:14px 15px 13px;position:relative}
+.card[data-cat=lexicon]{--acc:var(--a-lexicon)}.card[data-cat=playbook]{--acc:var(--a-playbook)}.card[data-cat=tags]{--acc:var(--a-tags)}.card[data-cat=show]{--acc:var(--a-show)}.card[data-cat=conflict]{--acc:var(--a-conflict)}.card[data-cat=craft]{--acc:var(--a-craft)}.card[data-cat=dialogue]{--acc:var(--a-dialogue)}.card[data-cat=canon]{--acc:var(--a-canon)}
+.card .sub{color:var(--acc,var(--gold))!important}
+.tier .tl{color:var(--mut)}.tier.t0 .tl{color:var(--t0)}.tier.t1 .tl{color:var(--t1)}.tier.t2 .tl{color:var(--t2)}.tier.t3 .tl{color:var(--t3)}
+.w.t0{background:color-mix(in srgb,var(--t0) 13%,var(--panel));border-color:color-mix(in srgb,var(--t0) 45%,var(--line))}.w.t1{background:color-mix(in srgb,var(--t1) 14%,var(--panel));border-color:color-mix(in srgb,var(--t1) 45%,var(--line))}.w.t2{background:color-mix(in srgb,var(--t2) 13%,var(--panel));border-color:color-mix(in srgb,var(--t2) 45%,var(--line))}.w.t3{background:color-mix(in srgb,var(--t3) 13%,var(--panel));border-color:color-mix(in srgb,var(--t3) 45%,var(--line))}
+.tip{border-left-color:var(--acc,var(--gold))!important;background:color-mix(in srgb,var(--acc,var(--gold)) 8%,transparent)!important}
+.brand h1 span{color:var(--a-lexicon)!important}
+.tile[data-go=lexicon]{border-top:4px solid var(--a-lexicon)}.tile[data-go=playbook]{border-top:4px solid var(--a-playbook)}.tile[data-go=tags]{border-top:4px solid var(--a-tags)}.tile[data-go=show]{border-top:4px solid var(--a-show)}.tile[data-go=conflict]{border-top:4px solid var(--a-conflict)}.tile[data-go=craft]{border-top:4px solid var(--a-craft)}.tile[data-go=dialogue]{border-top:4px solid var(--a-dialogue)}.tile[data-go=canon]{border-top:4px solid var(--a-canon)}.tile[data-go=voices]{border-top:4px solid var(--ula)}.tile[data-go=proof]{border-top:4px solid var(--x)}.tile[data-go=kindle]{border-top:4px solid var(--naqia)}.tile[data-go=mine]{border-top:4px solid var(--hassan)}
+.card .sec{color:var(--mut)}
 .card .meta{display:flex;align-items:center;gap:8px;margin-bottom:4px}
 .card .sub{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-weight:600}
 .card .sec{font-size:11px;color:var(--mut)}
@@ -143,20 +151,20 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
 .pstats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:12px 0}
 .pstat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 11px}
 .pstat b{font:700 20px/1 var(--serif);display:block}.pstat span{font-size:12px;color:var(--mut)}
-.pstat.warn b{text-decoration:underline wavy;text-underline-offset:4px}
+.pstat.warn b{color:var(--bad)}
 .pout{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-family:var(--read);font-size:14px;line-height:1.75;white-space:pre-wrap}
-.h-v{background:var(--ink);color:var(--bg);border-radius:3px;padding:0 2px}
-.h-b{background:var(--mark);text-decoration:underline dotted;text-underline-offset:3px;border-radius:3px}
-.h-f{background:var(--mark);text-decoration:underline dashed;text-underline-offset:3px;border-radius:3px}
-.h-c{background:var(--mark);text-decoration:underline wavy;text-underline-offset:3px;border-radius:3px}
-.h-a{background:var(--mark);text-decoration:underline double;text-underline-offset:3px;border-radius:3px}
+.h-v{background:color-mix(in srgb,var(--bad) 30%,transparent);border-bottom:2px solid var(--bad);border-radius:3px;font-weight:700}
+.h-b{background:color-mix(in srgb,var(--ula) 26%,transparent);border-bottom:2px solid var(--ula);border-radius:3px}
+.h-f{background:color-mix(in srgb,var(--laith) 26%,transparent);border-bottom:2px solid var(--laith);border-radius:3px}
+.h-c{background:color-mix(in srgb,var(--gold) 26%,transparent);border-bottom:2px solid var(--gold);border-radius:3px}
+.h-a{background:color-mix(in srgb,var(--x) 26%,transparent);border-bottom:2px solid var(--x);border-radius:3px}
 .h-p{background:var(--chip);border-radius:3px}
 .legend{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0;font-size:13px}
 .legend label{display:flex;gap:5px;align-items:center;cursor:pointer}
 .legend i{width:14px;height:14px;border-radius:3px;display:inline-block;border:1px solid var(--line)}
 .rhythm{display:flex;align-items:flex-end;gap:2px;height:72px;margin:6px 0 2px;overflow-x:auto;padding-bottom:2px}
 .rhythm span{flex:0 0 5px;background:var(--lapis);border-radius:2px 2px 0 0;min-height:2px;opacity:.85}
-.rhythm span.long{background:var(--ink);outline:1px solid var(--bg)}.rhythm span{background:var(--mut)!important}.rhythm span.long{background:var(--ink)!important}
+.rhythm span.long{background:var(--ink);outline:1px solid var(--bg)}.rhythm span{background:var(--a-lexicon)!important}.rhythm span.long{background:var(--bad)!important}
 .issues{margin:8px 0;padding-left:18px;font-size:14px}
 .kwrap{display:grid;grid-template-columns:minmax(260px,1fr) auto;gap:22px;align-items:start}
 @media (max-width:900px){.kwrap{grid-template-columns:1fr}}
@@ -295,11 +303,11 @@ function cardHTML(c,opt){
   opt=opt||{};const toks=opt.toks||[];
   let exs=c.ex;if(opt.who)exs=exs.filter(e=>charOf(e[0])===opt.who);
   const lab=l=>{const p=String(l).split(" · ");return p.length>1?esc(p[0])+"<small>"+esc(p.slice(1).join(" · "))+"</small>":esc(l)};
-  return `<article class="card" data-id="${c.id}">
+  return `<article class="card" data-id="${c.id}" data-cat="${c.cat}">
    <div class="meta"><span class="sub">${esc(c.sub||"")}</span><span class="sec">${opt.showSec?"· "+esc(SECTIONS[c.cat]||"My Codex"):""}</span>
     <div class="tools"><button data-star title="Save to favorites" class="${SAVED.has(c.id)?"on":""}" aria-pressed="${SAVED.has(c.id)}" aria-label="Save card: ${esc(c.title)}">${SAVED.has(c.id)?"★":"☆"}</button>${c.mine?'<button data-del title="Delete this card" aria-label="Delete card: ${esc(c.title)}">✕</button>':""}</div></div>
    <h3>${fmt(c.title,toks)}</h3>
-   ${c.tiers.map(t=>`<div class="tier"><span class="tl">${esc(t[0])}</span><span class="words">${t[1].map(w=>`<button class="w" data-copy="${esc(w)}">${fmt(w,toks)}</button>`).join("")}</span></div>`).join("")}
+   ${c.tiers.map((t,i)=>`<div class="tier t${Math.min(i,3)}"><span class="tl">${esc(t[0])}</span><span class="words">${t[1].map(w=>`<button class="w t${Math.min(i,3)}" data-copy="${esc(w)}">${fmt(w,toks)}</button>`).join("")}</span></div>`).join("")}
    ${exs.length?`<div class="exs">${exs.map(e=>`<div class="ex ${labClass(e[0])}" data-copy="${esc(e[1])}" role="button" tabindex="0" title="Tap to copy"><span class="lab">${lab(e[0])}</span><span class="t">${fmt(e[1],toks)}</span></div>`).join("")}</div>`:""}
    ${c.tip?`<div class="tip">${fmt(c.tip,toks)}</div>`:""}
   </article>`;
@@ -441,7 +449,7 @@ function runProof(){
     <div class="pstat ${cnt.v?"warn":""}"><b>${cnt.v}</b><span>old spellings</span></div><div class="pstat"><b>${per(cnt.f)}</b><span>filter words / 1k</span></div>
     <div class="pstat"><b>${per(cnt.a)}</b><span>-ly adverbs / 1k</span></div><div class="pstat"><b>${per(cnt.p)}</b><span>was/were / 1k</span></div></div>
    <h3 style="font:700 16px var(--serif);margin:14px 0 2px">Sentence rhythm</h3><div class="rhythm" aria-label="Sentence lengths in order">${bars}</div>
-   <div style="font-size:12px;color:var(--mut)">Each bar is one sentence, in order (first ${Math.min(160,lens.length)}). Black bars = over 35 words. Vary on purpose.</div>
+   <div style="font-size:12px;color:var(--mut)">Each bar is one sentence, in order (first ${Math.min(160,lens.length)}). Red bars = over 35 words. Vary on purpose.</div>
    ${issues.length?`<h3 style="font:700 16px var(--serif);margin:16px 0 2px">Flags</h3><ul class="issues">${issues.map(i=>`<li>${i}</li>`).join("")}</ul>`:`<p>No flags. Nice and clean.</p>`}
    <h3 style="font:700 16px var(--serif);margin:16px 0 2px">Highlighted text</h3>
    <div class="legend">${[["v","h-v","Old spelling"],["b","h-b","Bookism tag"],["f","h-f","Filter word"],["c","h-c","Crutch word"],["a","h-a","-ly adverb"],["p","h-p","was / were"]].map(l=>`<label><input type="checkbox" data-pf="${l[0]}" ${proof.on[l[0]]?"checked":""}><i class="${l[1]}"></i>${l[2]} (${cnt[l[0]]})</label>`).join("")}</div>
