@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Lamassu Codex</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,600;0,700;1,400&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1f1f1;--panel:#ffffff;--ink:#0f0f0f;--mut:#666666;--line:#cfcfcf;--gold:#2b2b2b;--lapis:#0f0f0f;--chip:#e6e6e6;--mark:#c9c9c9;
+--kino:#0f0f0f;--laith:#0f0f0f;--hassan:#0f0f0f;--ula:#0f0f0f;--x:#0f0f0f;--naqia:#0f0f0f;--bad:#6a6a6a;--good:#0f0f0f;
+--serif:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;--read:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;--ui:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0a0a0a;--panel:#151515;--ink:#ededed;--mut:#9b9b9b;--line:#2f2f2f;--gold:#d6d6d6;--lapis:#ededed;--chip:#202020;--mark:#4a4a4a;--kino:#ededed;--laith:#ededed;--hassan:#ededed;--ula:#ededed;--x:#ededed;--naqia:#ededed;--bad:#9b9b9b;--good:#ededed}}
+:root[data-theme=dark]{--bg:#0a0a0a;--panel:#151515;--ink:#ededed;--mut:#9b9b9b;--line:#2f2f2f;--gold:#d6d6d6;--lapis:#ededed;--chip:#202020;--mark:#4a4a4a;--kino:#ededed;--laith:#ededed;--hassan:#ededed;--ula:#ededed;--x:#ededed;--naqia:#ededed;--bad:#9b9b9b;--good:#ededed}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.6 var(--ui)}
+button,input,select,textarea{font:inherit;color:inherit}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:8px;z-index:100}.skip:focus{left:8px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#view">Skip to content</a>
+
+<!-- ───────── Header / search / nav ───────── -->
+<style>
+.top{max-width:1180px;margin:0 auto;padding:22px 18px 6px;display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.brand{flex:1;min-width:240px}
+.brand h1 button{all:unset;cursor:pointer;display:inline-block}.brand h1{font:700 clamp(24px,4.4vw,38px)/1.05 var(--serif);margin:0;letter-spacing:-.02em}
+.brand h1 span{color:var(--mut)}
+.brand p{margin:6px 0 0;color:var(--mut);font-size:14px}
+.themebtn{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 14px;cursor:pointer;font-size:13px}
+.searchbar{position:sticky;top:0;z-index:20;background:var(--bg);padding:8px 0 4px;margin-top:6px}.searchwrap{max-width:1180px;margin:0 auto;padding:0 18px;position:relative}
+#q{width:100%;padding:14px 46px 14px 46px;border-radius:14px;border:1.5px solid var(--line);background:var(--panel);font-size:17px;outline:none}
+#q:focus{border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 22%,transparent)}
+.searchwrap .ico{position:absolute;left:34px;top:50%;transform:translateY(-50%);color:var(--mut);font-size:18px;pointer-events:none}
+.searchwrap .kbd{position:absolute;right:34px;top:50%;transform:translateY(-50%);border:1px solid var(--line);border-radius:6px;padding:0 7px;color:var(--mut);font-size:12px;background:var(--chip)}
+nav#tabs{max-width:1180px;margin:12px auto 0;padding:0 18px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+nav#tabs button{flex:none;border:1px solid var(--line);background:transparent;border-radius:999px;padding:8px 15px;cursor:pointer;font-size:14px;white-space:nowrap}
+nav#tabs button:hover{background:var(--chip)}
+nav#tabs button[aria-current=true]{background:var(--lapis);border-color:var(--lapis);color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) nav#tabs button[aria-current=true]{color:#0a0a0a;background:var(--lapis)}}
+:root[data-theme=dark] nav#tabs button[aria-current=true]{color:#0a0a0a}
+</style>
+<header class="top">
+  <div class="brand"><h1><button type="button" id="homebtn" aria-label="The Lamassu Codex, go to hub">The Lamassu <span>Codex</span></button></h1><p>Writer’s craft bible for <em>Guardians of the Lamassu</em></p></div>
+  <button class="themebtn" id="setbtn" type="button" aria-haspopup="dialog">Aa · Settings</button>
+</header>
+<div class="searchbar"><div class="searchwrap"><span class="ico">⌕</span><input id="q" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Search the codex…" aria-label="Search the codex"><span class="kbd" aria-hidden="true">/</span></div></div>
+<nav id="tabs" aria-label="Codex sections"></nav>
+
+<!-- ───────── Main view ───────── -->
+<style>
+main#view:focus{outline:none}main#view{max-width:1180px;margin:0 auto;padding:18px 18px 70px}
+.h2row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:6px 0 4px}
+.h2row h2{font:700 clamp(22px,3.6vw,30px)/1.15 var(--serif);margin:0}
+.lead{color:var(--mut);margin:0 0 14px;max-width:760px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer}
+.chip:hover{background:var(--chip)}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.count{color:var(--mut);font-size:13px;margin:8px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,370px),1fr));gap:14px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 15px 13px;position:relative}
+.card .meta{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.card .sub{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.card .sec{font-size:11px;color:var(--mut)}
+.card .tools{margin-left:auto;display:flex;gap:2px}
+.card .tools button{border:0;background:transparent;cursor:pointer;color:var(--mut);font-size:17px;padding:2px 6px;border-radius:6px}
+.card .tools button:hover{background:var(--chip);color:var(--ink)}
+.card .tools button.on{color:var(--gold)}
+.card h3{font:700 17px/1.3 var(--serif);margin:0 0 8px}
+.tier{display:flex;gap:8px;margin:6px 0;align-items:baseline}
+.tier .tl{flex:0 0 82px;font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.words{display:flex;flex-wrap:wrap;gap:4px}
+.w{border:1px solid var(--line);background:var(--chip);border-radius:6px;padding:1px 8px;font-size:12.5px;cursor:pointer}
+.w:hover{border-color:var(--gold)}
+.exs{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+.ex{display:flex;gap:9px;align-items:baseline;cursor:copy}
+.ex .lab{flex:0 0 auto;min-width:56px;max-width:104px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding-top:3px;color:var(--mut)}
+.ex .lab small{display:block;font-weight:500;text-transform:none;letter-spacing:0;font-size:11px;opacity:.85}
+.ex .t{font-family:var(--read);font-size:13.5px;line-height:1.65}
+.ex:hover .t{background:color-mix(in srgb,var(--gold) 12%,transparent)}
+.ex.kino .lab{color:var(--kino)}.ex.laith .lab{color:var(--laith)}.ex.hassan .lab{color:var(--hassan)}.ex.ula .lab{color:var(--ula)}.ex.x .lab{color:var(--x)}.ex.naqia .lab{color:var(--naqia)}
+.ex.before .lab,.ex.avoid .lab,.ex.passive .lab,.ex.vague .lab,.ex.splice .lab{color:var(--bad)}.ex.after .lab,.ex.rule .lab,.ex.specific .lab,.ex.active .lab,.ex.fix .lab{color:var(--good)}
+.ex.yours .lab{color:var(--gold)}
+.tip{margin-top:10px;padding:8px 11px;border-left:3px solid var(--gold);background:color-mix(in srgb,var(--gold) 9%,transparent);font-size:13.5px;border-radius:0 8px 8px 0}
+mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
+.empty{padding:40px 10px;text-align:center;color:var(--mut)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50}
+.toast.on{opacity:1}
+</style>
+<main id="view" tabindex="-1"></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<nav id="bar" aria-label="Quick sections"></nav>
+<div class="sheet" id="sheet" hidden><div class="sheetbox" role="dialog" aria-modal="true" aria-labelledby="sheettitle"><div class="sheethead"><h2 id="sheettitle"></h2><button type="button" id="sheetclose" class="btn" aria-label="Close">✕ Close</button></div><div id="sheetbody"></div></div></div>
+
+<!-- ───────── Hub / voices / proof / kindle / mine ───────── -->
+<style>
+.hero{background:linear-gradient(135deg,var(--chip),var(--panel));border:1px solid var(--line);border-radius:18px;padding:22px 22px 18px;margin-bottom:18px}
+.hero h2{font:700 clamp(22px,3.6vw,30px)/1.15 var(--serif);margin:0 0 6px}
+.spark{margin-top:14px;padding:14px 16px;border-radius:12px;background:var(--bg);border:1px dashed var(--line)}
+.spark .t{font-family:var(--read);font-size:15px;line-height:1.55}
+.spark .src{font-size:12px;color:var(--mut);margin-top:6px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:14px 0}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;text-align:left}
+.tile:hover{border-color:var(--gold);transform:translateY(-1px)}
+.tile b{font:700 16px/1.2 var(--serif);display:block}
+.tile span{font-size:13px;color:var(--mut);display:block;margin-top:4px}
+.tile i{font-style:normal;font-size:12px;color:var(--gold);font-weight:600}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 14px;cursor:pointer;font-size:14px}
+.btn:hover{background:var(--chip)}
+.btn.pri{background:var(--lapis);border-color:var(--lapis);color:#fff}
+:root[data-theme=dark] .btn.pri{color:#0a0a0a}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.pri{color:#0a0a0a}}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:6px 0 14px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;padding:8px 14px;cursor:pointer;font-size:14px}
+.seg button.on{background:var(--ink);color:var(--bg)}
+.profile{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;border-top:4px solid var(--gold)}
+.profile.kino{border-top-color:var(--kino)}.profile.laith{border-top-color:var(--laith)}.profile.hassan{border-top-color:var(--hassan)}.profile.ula{border-top-color:var(--ula)}.profile.x{border-top-color:var(--x)}.profile.naqia{border-top-color:var(--naqia)}
+.profile h3{font:700 22px/1.2 var(--serif);margin:0}.profile .role{color:var(--mut);margin:2px 0 8px}
+.profile .snap{font-family:var(--read);font-size:15px;margin:8px 0 14px}
+.prow{display:grid;grid-template-columns:110px 1fr;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:15px}
+.prow b{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--gold)}
+.alnev{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.alnev ul{margin:4px 0 0;padding-left:18px;font-size:14px}.alnev h4{margin:0;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+@media (max-width:640px){.alnev{grid-template-columns:1fr}.prow{grid-template-columns:1fr;gap:0}}
+.cmpgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
+.cmp{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;padding:12px 14px}
+.cmp.kino{border-left-color:var(--kino)}.cmp.laith{border-left-color:var(--laith)}.cmp.hassan{border-left-color:var(--hassan)}.cmp.ula{border-left-color:var(--ula)}.cmp.x{border-left-color:var(--x)}.cmp.naqia{border-left-color:var(--naqia)}
+.cmp b{font:700 15px/1 var(--serif);text-transform:uppercase;letter-spacing:.06em}.cmp p{font-family:var(--read);font-size:13.5px;margin:6px 0 0}
+.quiz{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.quiz .q{font-family:var(--read);font-size:16px;line-height:1.6;margin:6px 0 16px}
+.quiz .opts{display:flex;flex-wrap:wrap;gap:8px}
+.quiz .res{margin-top:14px;padding:10px 14px;border-radius:10px;font-size:15px}
+.quiz .res.ok{background:color-mix(in srgb,var(--good) 14%,transparent)}.quiz .res.no{background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.quiz .score{color:var(--mut);font-size:13px}
+</style>
+<style>
+.ptext{width:100%;min-height:220px;border:1.5px solid var(--line);border-radius:12px;background:var(--panel);padding:12px 14px;font-family:var(--read);font-size:14px;line-height:1.6;resize:vertical}
+.ptext:focus{outline:none;border-color:var(--gold)}
+.pstats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:12px 0}
+.pstat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 11px}
+.pstat b{font:700 20px/1 var(--serif);display:block}.pstat span{font-size:12px;color:var(--mut)}
+.pstat.warn b{text-decoration:underline wavy;text-underline-offset:4px}
+.pout{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-family:var(--read);font-size:14px;line-height:1.75;white-space:pre-wrap}
+.h-v{background:var(--ink);color:var(--bg);border-radius:3px;padding:0 2px}
+.h-b{background:var(--mark);text-decoration:underline dotted;text-underline-offset:3px;border-radius:3px}
+.h-f{background:var(--mark);text-decoration:underline dashed;text-underline-offset:3px;border-radius:3px}
+.h-c{background:var(--mark);text-decoration:underline wavy;text-underline-offset:3px;border-radius:3px}
+.h-a{background:var(--mark);text-decoration:underline double;text-underline-offset:3px;border-radius:3px}
+.h-p{background:var(--chip);border-radius:3px}
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0;font-size:13px}
+.legend label{display:flex;gap:5px;align-items:center;cursor:pointer}
+.legend i{width:14px;height:14px;border-radius:3px;display:inline-block;border:1px solid var(--line)}
+.rhythm{display:flex;align-items:flex-end;gap:2px;height:72px;margin:6px 0 2px;overflow-x:auto;padding-bottom:2px}
+.rhythm span{flex:0 0 5px;background:var(--lapis);border-radius:2px 2px 0 0;min-height:2px;opacity:.85}
+.rhythm span.long{background:var(--ink);outline:1px solid var(--bg)}.rhythm span{background:var(--mut)!important}.rhythm span.long{background:var(--ink)!important}
+.issues{margin:8px 0;padding-left:18px;font-size:14px}
+.kwrap{display:grid;grid-template-columns:minmax(260px,1fr) auto;gap:22px;align-items:start}
+@media (max-width:900px){.kwrap{grid-template-columns:1fr}}
+.kctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+.kctl label{font-size:12px;color:var(--mut);display:flex;flex-direction:column;gap:3px}
+.kctl select,.kctl input[type=range]{width:100%}
+.kctl select{padding:6px;border-radius:8px;border:1px solid var(--line);background:var(--panel)}
+.kdev{display:flex;flex-direction:column;align-items:center;gap:10px;position:sticky;top:10px}
+.kframe{border-radius:26px;padding:16px 14px 10px;background:#1a1a1a;box-shadow:0 12px 34px rgba(0,0,0,.28)}
+.kframe.phone{border-radius:34px;padding:14px 9px}
+.kscreen{position:relative;overflow:hidden;border-radius:6px}
+.kflow{position:absolute;left:0;top:0;column-fill:auto;transition:transform .25s}
+.kflow h1{font-size:1.5em;text-align:center;margin:.2em 0 .9em;line-height:1.15;break-after:avoid}
+.kflow p{margin:0;orphans:2;widows:2}
+.kflow p.ind{text-indent:1.4em}
+.kflow .sb{text-align:center;margin:.9em 0;letter-spacing:.5em}
+.kfoot{display:flex;justify-content:space-between;color:#aaaaaa;font:12px var(--ui);width:100%;padding:0 4px}
+.kzone{position:absolute;top:0;bottom:0;width:34%;cursor:pointer;z-index:2}
+.kzone.l{left:0}.kzone.r{right:0}
+.kbtns{display:flex;gap:8px}
+.ktips{margin-top:14px;font-size:14px}.ktips li{margin:3px 0}
+.form{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:16px}
+.form label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--mut)}
+.form input,.form select,.form textarea{padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-size:15px}
+.form .wide{grid-column:1/-1}
+</style>
+
+<style>
+#bar{display:none}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:80;display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none}
+.sheetbox{background:var(--panel);width:min(640px,100%);max-height:88vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom));border:1px solid var(--line)}
+.sheethead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.sheethead h2{font:700 20px var(--serif);margin:0}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mgrid button{min-height:52px;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px;cursor:pointer;font-size:15px}
+.mgrid button[aria-current=true]{background:var(--ink);color:var(--bg)}
+.set{display:flex;flex-direction:column;gap:6px;margin:14px 0}
+.set b{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.set .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.set .row .btn{min-height:44px;min-width:44px}
+.set .row .btn[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.card .tools button,.w,.chip,.btn,.seg button,nav#tabs button{min-height:36px}
+.ex[role=button]{border-radius:6px}
+.recent{margin-top:8px}
+@media (max-width:720px){
+ body{font-size:16px;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+ .top{padding:calc(10px + env(safe-area-inset-top)) 14px 0;gap:8px;align-items:center}
+ .brand{min-width:0}.brand h1{font-size:21px}.brand p{display:none}
+ .themebtn{min-height:44px;padding:8px 14px}
+ .searchwrap{padding:0 14px}#q{font-size:16px;padding:13px 14px 13px 40px;min-height:50px}.searchwrap .ico{left:28px}.searchwrap .kbd{display:none}
+ nav#tabs{display:none}
+ main#view{padding:12px 14px 30px}
+ .h2row h2{font-size:22px}.lead{font-size:14px;margin-bottom:10px}
+ .filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:6px -14px;padding:2px 14px;-webkit-overflow-scrolling:touch}
+ .filters::-webkit-scrollbar{display:none}.chip{flex:none;min-height:44px;padding:8px 15px;font-size:14px;white-space:nowrap}
+ .grid{grid-template-columns:1fr}
+ .card{padding:14px 14px 12px}.card h3{font-size:18px}.card .tools button{min-width:44px;min-height:44px;font-size:20px}
+ .tier{flex-direction:column;gap:3px}.tier .tl{flex:none}
+ .w{min-height:38px;padding:4px 11px;font-size:14px}
+ .ex{flex-direction:column;gap:1px;padding:7px 0;border-top:1px dashed var(--line)}.ex:first-child{border-top:0}.ex .lab{max-width:none;display:flex;gap:6px;align-items:baseline}.ex .lab small{display:inline}
+ .ex .t{font-size:15px;line-height:1.7}.tip{font-size:14px}
+ .tiles{grid-template-columns:1fr 1fr;gap:8px}.tile{padding:12px}.tile b{font-size:15px}.tile span{font-size:12px}
+ .hero{padding:16px}.hero h2{font-size:21px}.spark .t{font-size:15px}
+ .btn{min-height:44px}.seg button{min-height:44px;padding:8px 12px}
+ .ptext{font-size:16px;min-height:200px}.pstats{grid-template-columns:1fr 1fr}
+ .kctl{grid-template-columns:1fr 1fr}.kctl select{min-height:44px;font-size:16px}.kctl input[type=range]{min-height:34px}
+ .kdev{position:static;order:-1}.kwrap{gap:12px}
+ .form input,.form select,.form textarea{font-size:16px;min-height:44px}
+ .profile{padding:14px}.cmpgrid{grid-template-columns:1fr}
+ .toast{bottom:calc(86px + env(safe-area-inset-bottom))}
+ #bar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--panel);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+ #bar button{border:0;background:transparent;min-height:56px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;cursor:pointer;color:var(--mut)}
+ #bar button b{font:700 17px/1 var(--serif);color:inherit}
+ #bar button[aria-current=true]{background:var(--ink);color:var(--bg)}
+ .sheetbox{max-height:92vh}
+}
+@media (max-width:360px){.tiles{grid-template-columns:1fr}.mgrid{grid-template-columns:1fr}}
+</style>
+<script src="content-a.js"></script>
+<script src="content-b.js"></script>
+<script src="content-c.js"></script>
+<script>
+/* ═══════════ helpers ═══════════ */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const rxEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const CHARS=["Kino","Laith","Hassan","Ula","X","Naqia"];
+const SECTIONS={lexicon:"Lexicon",tags:"Said & Tags",show:"Show, Don’t Tell",conflict:"Conflict",craft:"Grammar & Craft",dialogue:"Dialogue",canon:"Series Canon"};
+const TABS=[["start","Hub"],["lexicon","Lexicon"],["tags","Said & Tags"],["show","Show, Don’t Tell"],["conflict","Conflict"],["craft","Grammar & Craft"],["dialogue","Dialogue"],["voices","Voice Cards"],["canon","Series Canon"],["proof","Proof Pass"],["kindle","Kindle Preview"],["mine","My Codex"]];
+const DESC={
+ lexicon:"A thesaurus built around your senses and feelings. Each card replaces a plain word with graded alternatives, then shows it in your characters’ voices. Tap a word to copy it; tap an example to copy the line.",
+ tags:"Alternatives to he said / she said / I said, action beats, and dialogue punctuation. Your chapters are first person present, so the examples use “I say.”",
+ show:"Swap the label for the experience. Each card takes a plain “tell” and offers body, action, setting and subtext versions, with lines in each POV’s voice.",
+ conflict:"Words, ladders and prompts for friction: verbal, physical, silent and internal, plus seeds drawn from your cast.",
+ craft:"Grammar, sentence structure and deep-POV technique for fiction, with before-and-after examples.",
+ dialogue:"Subtext, speech fingerprints, oaths, banter and idioms: how each of your characters sounds out loud.",
+ canon:"Your spelling sheet, series rules, places, faiths and continuity watchlist, collected from your voice cards."};
+let RECENT=store.get("codex.recent",[]);
+let SAVED=new Set(store.get("codex.saved",[]));
+let MINE=store.get("codex.mine",[]);
+const state={tab:"start",q:"",sub:{},who:"",savedOnly:false,voiceMode:"profile",voice:"Kino",prompt:0};
+
+/* normalize cards */
+let CARDS=[];
+function buildCards(){
+  CARDS=CODEX.map((c,i)=>norm(c,c.cat+"-"+i)).concat(MINE.map((c,i)=>norm(c,c.id||("my-"+i),true)));
+}
+function norm(c,id,mine){
+  const o=Object.assign({ex:[],tiers:[],tip:""},c);o.id=id;o.mine=!!mine;
+  o.tiers=(o.tiers||[]).map(t=>[t[0],Array.isArray(t[1])?t[1]:String(t[1]).split("|")]);
+  o.hay=[SECTIONS[o.cat]||"",o.sub||"",o.title||"",o.tiers.map(t=>t[0]+" "+t[1].join(" ")).join(" "),o.ex.map(e=>e[0]+" "+e[1]).join(" "),o.tip||""].join(" ").toLowerCase();
+  return o;
+}
+buildCards();
+
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove("on"),1500)}
+function copy(text){
+  const plain=text.replace(/\*/g,"");
+  try{navigator.clipboard.writeText(plain).then(()=>toast("Copied"),()=>toast("Copy blocked here: select the text instead"))}catch(e){toast("Copy blocked here: select the text instead")}
+}
+function charOf(label){const f=String(label).split(" · ")[0].trim();return CHARS.includes(f)?f:null}
+function labClass(label){const f=String(label).split(" · ")[0].trim().toLowerCase().replace(/[^a-z]/g,"");return CHARS.map(c=>c.toLowerCase()).includes(f)?f:f.replace(/^\d+$/,"")}
+function fmt(s,toks){
+  let h=esc(s);
+  if(toks&&toks.length){h=h.replace(new RegExp(toks.map(rxEsc).join("|"),"gi"),m=>"<mark>"+m+"</mark>")}
+  return h.replace(/\*([^*]+)\*/g,"<em>$1</em>");
+}
+function tokens(q){return q.toLowerCase().split(/\s+/).map(t=>t.replace(/[^\p{L}\p{N}’'-]/gu,"")).filter(t=>t.length>1&&!["amp","lt","gt"].includes(t))}
+
+/* ═══════════ cards ═══════════ */
+function cardHTML(c,opt){
+  opt=opt||{};const toks=opt.toks||[];
+  let exs=c.ex;if(opt.who)exs=exs.filter(e=>charOf(e[0])===opt.who);
+  const lab=l=>{const p=String(l).split(" · ");return p.length>1?esc(p[0])+"<small>"+esc(p.slice(1).join(" · "))+"</small>":esc(l)};
+  return `<article class="card" data-id="${c.id}">
+   <div class="meta"><span class="sub">${esc(c.sub||"")}</span><span class="sec">${opt.showSec?"· "+esc(SECTIONS[c.cat]||"My Codex"):""}</span>
+    <div class="tools"><button data-star title="Save to favorites" class="${SAVED.has(c.id)?"on":""}" aria-pressed="${SAVED.has(c.id)}" aria-label="Save card: ${esc(c.title)}">${SAVED.has(c.id)?"★":"☆"}</button>${c.mine?'<button data-del title="Delete this card" aria-label="Delete card: ${esc(c.title)}">✕</button>':""}</div></div>
+   <h3>${fmt(c.title,toks)}</h3>
+   ${c.tiers.map(t=>`<div class="tier"><span class="tl">${esc(t[0])}</span><span class="words">${t[1].map(w=>`<button class="w" data-copy="${esc(w)}">${fmt(w,toks)}</button>`).join("")}</span></div>`).join("")}
+   ${exs.length?`<div class="exs">${exs.map(e=>`<div class="ex ${labClass(e[0])}" data-copy="${esc(e[1])}" role="button" tabindex="0" title="Tap to copy"><span class="lab">${lab(e[0])}</span><span class="t">${fmt(e[1],toks)}</span></div>`).join("")}</div>`:""}
+   ${c.tip?`<div class="tip">${fmt(c.tip,toks)}</div>`:""}
+  </article>`;
+}
+function cardsView(cat){
+  const all=CARDS.filter(c=>c.cat===cat);
+  const subs=[...new Set(all.map(c=>c.sub).filter(Boolean))];
+  const sub=state.sub[cat]||"";
+  const showWho=cat!=="craft"&&cat!=="canon";
+  let list=all.filter(c=>(!sub||c.sub===sub)&&(!state.savedOnly||SAVED.has(c.id)));
+  if(showWho&&state.who)list=list.filter(c=>c.ex.some(e=>charOf(e[0])===state.who));
+  return `<div class="h2row"><h2>${SECTIONS[cat]}</h2></div><p class="lead">${DESC[cat]}</p>
+   <div class="filters">${["",...subs].map(s=>`<button class="chip ${sub===s?"on":""}" data-sub="${esc(s)}">${s||"All"}</button>`).join("")}</div>
+   <div class="filters">${showWho?`<button class="chip ${!state.who?"on":""}" data-who="">Every voice</button>`+CHARS.map(c=>`<button class="chip c-${c.toLowerCase()} ${state.who===c?"on":""}" data-who="${c}">${c}</button>`).join(""):""}
+     <button class="chip ${state.savedOnly?"on":""}" data-saved>★ Saved</button></div>
+   <div class="count">${list.length} card${list.length===1?"":"s"}${state.who&&showWho?" · showing only "+state.who+"’s lines":""}</div>
+   ${list.length?`<div class="grid">${list.map(c=>cardHTML(c,{who:showWho?state.who:""})).join("")}</div>`:`<div class="empty">Nothing here yet. Clear a filter, or save a card with ☆.</div>`}`;
+}
+function searchView(){
+  const toks=tokens(state.q);
+  const list=CARDS.filter(c=>toks.every(t=>c.hay.includes(t)));
+  return `<div class="h2row"><h2>Search</h2></div><p class="lead">“${esc(state.q)}” · ${list.length} card${list.length===1?"":"s"} across every section</p>
+   ${list.length?`<div class="grid">${list.map(c=>cardHTML(c,{toks,showSec:true})).join("")}</div>`:`<div class="empty">No matches. Try a shorter word (“smol”), a character name, or a feeling (“grief”, “anger”).</div>`}`;
+}
+
+/* ═══════════ hub ═══════════ */
+function allExamples(){const out=[];CARDS.forEach(c=>c.ex.forEach(e=>{if(charOf(e[0]))out.push({c,e})}));return out}
+function sparkHTML(){
+  const ex=allExamples();const p=ex[Math.floor(Math.random()*ex.length)];
+  return `<div class="t">${fmt(p.e[1])}</div><div class="src">${esc(p.e[0].split(" · ")[0])} · from “${esc(p.c.title)}” (${esc(SECTIONS[p.c.cat])})</div>`;
+}
+function startView(){
+  const n=cat=>CARDS.filter(c=>c.cat===cat).length;
+  const tile=(id,t,d,c)=>`<button class="tile" data-go="${id}"><b>${t}</b><span>${d}</span>${c?`<i>${c}</i>`:""}</button>`;
+  return `<section class="hero"><h2>Everything for the page, in one hub.</h2>
+   <p class="lead" style="margin:0">Search above, or pick a section. Lines marked with a character’s name are drafted from your six voice cards: use them as tuning forks, then replace them with your strongest passages.</p>
+   <div class="spark"><div id="sparkbox">${sparkHTML()}</div><div style="margin-top:10px"><button class="btn" id="sparkbtn">Another spark</button></div></div>
+   <div class="filters" style="margin-top:12px"><span style="color:var(--mut);font-size:13px;align-self:center;flex:none">Try:</span>${["smolder","murmur","jaw","shame","scent","silence","comma","Hassan"].map(w=>`<button class="chip" data-q="${w}">${w}</button>`).join("")}</div>${RECENT.length?`<div class="filters recent"><span style="color:var(--mut);font-size:13px;align-self:center;flex:none">Recent:</span>${RECENT.map(w=>`<button class="chip" data-q="${esc(w)}">${esc(w)}</button>`).join("")}</div>`:""}</section>
+   <div class="tiles">
+    ${tile("lexicon","Lexicon","Heat, cold, pain, touch, pressure, movement, smell, hearing, sight, thinking, feelings.",n("lexicon")+" cards")}
+    ${tile("tags","Said & Tags","Alternatives to said, action beats, and dialogue punctuation.",n("tags")+" cards")}
+    ${tile("show","Show, Don’t Tell","Tell → show swaps for desire, anger, fear, grief and more.",n("show")+" cards")}
+    ${tile("conflict","Conflict","Conflict words, the escalation ladder, tension and power moves.",n("conflict")+" cards")}
+    ${tile("craft","Grammar & Craft","Filter words, tense, rhythm, commas, dashes, pacing.",n("craft")+" cards")}
+    ${tile("dialogue","Dialogue","Subtext, speech fingerprints, oaths, banter, idioms.",n("dialogue")+" cards")}
+    ${tile("voices","Voice Cards","Six POV profiles, a side-by-side comparison, and a guess-the-POV quiz.","6 voices")}
+    ${tile("canon","Series Canon","Spelling sheet, rules, world, continuity watchlist.",n("canon")+" cards")}
+    ${tile("proof","Proof Pass","Paste a passage: flags old spellings, filter words, adverbs, rhythm.","Interactive")}
+    ${tile("kindle","Kindle Preview","See your text as a paginated e-reader page.","Interactive")}
+    ${tile("mine","My Codex","Your saved cards and your own entries.",SAVED.size+MINE.length+" items")}
+   </div>`;
+}
+
+/* ═══════════ voices ═══════════ */
+function voicesView(){
+  const seg=`<div class="seg">${[["profile","Profiles"],["compare","Same moment, six voices"],["quiz","Guess the POV"]].map(m=>`<button class="${state.voiceMode===m[0]?"on":""}" data-vmode="${m[0]}">${m[1]}</button>`).join("")}</div>`;
+  let body="";
+  if(state.voiceMode==="profile"){
+    const v=VOICES[state.voice];
+    body=`<div class="filters">${CHARS.map(c=>`<button class="chip c-${c.toLowerCase()} ${state.voice===c?"on":""}" data-voice="${c}">${c}</button>`).join("")}</div>
+    <div class="profile ${v.css}"><h3>${esc(v.full)}</h3><div class="role">${esc(v.role)}</div><div class="snap">${esc(v.snap)}</div>
+    ${v.rows.map(r=>`<div class="prow"><b>${esc(r[0])}</b><div>${esc(r[1])}</div></div>`).join("")}
+    <div class="alnev"><div><h4 style="color:var(--good)">Always</h4><ul>${v.always.map(a=>`<li>${esc(a)}</li>`).join("")}</ul></div><div><h4 style="color:var(--bad)">Never</h4><ul>${v.never.map(a=>`<li>${esc(a)}</li>`).join("")}</ul></div></div></div>
+    <p class="lead" style="margin-top:12px">For a full proof of a chapter against one of these cards, paste it into the chat and name the character.</p>`;
+  }else if(state.voiceMode==="compare"){
+    const p=PROMPTS[state.prompt];
+    body=`<div class="filters">${PROMPTS.map((q,i)=>`<button class="chip ${state.prompt===i?"on":""}" data-prompt="${i}">${esc(q.name)}</button>`).join("")}</div>
+     <p class="lead">One beat, six narrators. Each draws on a different dominant sense, rhythm and imagery well. Click a block to copy it.</p>
+     <div class="cmpgrid">${CHARS.map(c=>`<div class="cmp ${c.toLowerCase()}" data-copy="${esc(p.lines[c])}" role="button" tabindex="0" style="cursor:copy"><b>${c}</b><p>${fmt(p.lines[c])}</p></div>`).join("")}</div>`;
+  }else{
+    body=quizHTML();
+  }
+  return `<div class="h2row"><h2>Voice Cards</h2></div><p class="lead">Quick-reference profiles for the six narrators, distilled from your voice cards.</p>${seg}${body}`;
+}
+const quiz={cur:null,right:0,total:0,answered:false,pick:""};
+function newQuiz(){const p=PROMPTS[Math.floor(Math.random()*PROMPTS.length)];const c=CHARS[Math.floor(Math.random()*CHARS.length)];quiz.cur={p,c,line:p.lines[c]};quiz.answered=false;quiz.pick=""}
+function quizHTML(){
+  if(!quiz.cur)newQuiz();
+  const q=quiz.cur;
+  return `<div class="quiz"><div class="score">Score: ${quiz.right} / ${quiz.total} · Scene: “${esc(q.p.name)}”</div>
+   <div class="q">${fmt(q.line)}</div>
+   <div class="opts">${CHARS.map(c=>`<button class="chip c-${c.toLowerCase()} ${quiz.answered&&c===q.c?"on":""}" data-guess="${c}" ${quiz.answered?"disabled":""}>${c}</button>`).join("")}</div>
+   ${quiz.answered?`<div class="res ${quiz.pick===q.c?"ok":"no"}"><b>${quiz.pick===q.c?"Yes.":"Not quite."} It’s ${q.c}.</b> ${esc(CLUES[q.c])}</div><p><button class="btn pri" data-nextq>Next line</button></p>`:""}</div>`;
+}
+
+/* ═══════════ proof pass ═══════════ */
+const VARIANTS={"Shamash":"Shimsha","Doan":"Rasho","Kael":"Baki","Loch":"Lazaar","XX-037":"XY-0327 / X","Ex":"X"};
+const SET=s=>new Set(s.split(" "));
+const FILTERW=SET("saw felt heard noticed realized realised wondered watched knew thought decided");
+const CRUTCH=SET("just very really suddenly almost quite rather somehow seemed began started simply");
+const BOOK=SET("exclaimed declared asserted announced proclaimed stated opined intoned chortled uttered averred");
+const BEW=SET("was were been being");
+const LYOK=SET("only family early fly ugly july rely apply supply reply holy ally bully silly lonely lily italy belly jelly assembly anomaly butterfly firefly lovely friendly lively deadly elderly likely");
+const proof={text:store.get("codex.proofText",""),on:{v:true,b:true,f:true,c:true,a:true,p:false}};
+function proofView(){
+  return `<div class="h2row"><h2>Proof Pass</h2></div>
+  <p class="lead">Paste a passage and run a mechanical check: old spellings from your canon sheet, filter words, crutch words, -ly adverbs, bookism tags, “was/were” density, and a sentence-rhythm fingerprint. It flags patterns, never judges them. Your text stays in this page.</p>
+  <textarea class="ptext" id="ptext" placeholder="Paste a scene or chapter here…" spellcheck="false">${esc(proof.text)}</textarea>
+  <p style="margin:10px 0"><button class="btn pri" id="prun">Run proof pass</button> <button class="btn" id="pclear">Clear</button></p>
+  <div id="presult"></div>`;
+}
+function runProof(){
+  const text=$("#ptext").value;proof.text=text;store.set("codex.proofText",text.slice(0,200000));
+  const out=$("#presult");if(!text.trim()){out.innerHTML="";return}
+  const toks=text.match(/[A-Za-z0-9’'\-]+|[^A-Za-z0-9’'\-]+/g)||[];
+  const cnt={v:0,b:0,f:0,c:0,a:0,p:0};const found={v:{},b:{},f:{},c:{},a:{}};let words=0;
+  const bump=(k,w)=>{cnt[k]++;if(found[k])found[k][w]=(found[k][w]||0)+1};
+  const cls=[];
+  toks.forEach(t=>{
+    if(!/[A-Za-z0-9]/.test(t)){cls.push("");return}
+    words++;const l=t.toLowerCase();let k="";
+    if(VARIANTS[t])k="v";else if(BOOK.has(l))k="b";else if(FILTERW.has(l))k="f";else if(CRUTCH.has(l))k="c";
+    else if(l.length>4&&l.endsWith("ly")&&!LYOK.has(l))k="a";else if(BEW.has(l))k="p";
+    if(k)bump(k,t);cls.push(k)});
+  const sents=text.split(/(?<=[.!?…])["”’)]*\s+/).map(s=>s.trim()).filter(Boolean);
+  const lens=sents.map(s=>(s.match(/[A-Za-z0-9’'\-]+/g)||[]).length).filter(n=>n>0);
+  const avg=lens.length?lens.reduce((a,b)=>a+b,0)/lens.length:0;const longest=Math.max(0,...lens);
+  const longN=lens.filter(n=>n>35).length;
+  const pastM=(text.match(/\b(was|were|had|said|did|went)\b/g)||[]).length,presM=(text.match(/\b(is|are|has|says|does|goes)\b/gi)||[]).length;
+  const straight=(text.match(/["']/g)||[]).length;
+  const per=n=>words?(n*1000/words).toFixed(1):"0";
+  const names={v:"old spellings",b:"bookism tags",f:"filter words",c:"crutch words",a:"-ly adverbs",p:"was/were/been"};
+  const html=toks.map((t,i)=>cls[i]&&proof.on[cls[i]]?`<span class="h-${cls[i]}" ${cls[i]==="v"?`title="Canon: use ${esc(VARIANTS[t])}"`:""}>${esc(t)}</span>`:esc(t)).join("");
+  const top=k=>Object.entries(found[k]).sort((a,b)=>b[1]-a[1]).slice(0,8).map(e=>e[0]+(e[1]>1?" ×"+e[1]:"")).join(", ");
+  const issues=[];
+  if(cnt.v)issues.push(`<b>Canon:</b> ${Object.keys(found.v).map(w=>`“${esc(w)}” → ${esc(VARIANTS[w])}`).join(", ")}`);
+  if(cnt.b)issues.push(`<b>Bookisms:</b> ${esc(top("b"))}. Try said, a beat, or a stronger line.`);
+  if(cnt.f)issues.push(`<b>Filter words</b> (${per(cnt.f)} per 1,000): ${esc(top("f"))}. In deep first person, can you cut them?`);
+  if(cnt.c)issues.push(`<b>Crutch words</b> (${per(cnt.c)} per 1,000): ${esc(top("c"))}.`);
+  if(cnt.a)issues.push(`<b>-ly adverbs</b> (${per(cnt.a)} per 1,000): ${esc(top("a"))}. Each is a chance for a stronger verb.`);
+  if(longN)issues.push(`<b>${longN} sentence${longN>1?"s":""} over 35 words</b>: fine for Naqia’s liturgy, a flag for Kino.`);
+  if(pastM>presM*1.5&&pastM>8)issues.push(`<b>Tense:</b> past-tense markers (${pastM}) outnumber present (${presM}). Fine for a flashback; check if this is a present-tense chapter.`);
+  if(straight)issues.push(`<b>Straight quotes:</b> ${straight} found. Decide on curly or straight, and stay consistent through the manuscript.`);
+  const bars=lens.slice(0,160).map(n=>`<span class="${n>35?"long":""}" style="height:${Math.min(100,n*3.2)}%" title="${n} words"></span>`).join("");
+  out.innerHTML=`<div class="pstats">
+    <div class="pstat"><b>${words}</b><span>words</span></div><div class="pstat"><b>${lens.length}</b><span>sentences</span></div>
+    <div class="pstat"><b>${avg.toFixed(1)}</b><span>avg words / sentence</span></div><div class="pstat"><b>${longest}</b><span>longest sentence</span></div>
+    <div class="pstat ${cnt.v?"warn":""}"><b>${cnt.v}</b><span>old spellings</span></div><div class="pstat"><b>${per(cnt.f)}</b><span>filter words / 1k</span></div>
+    <div class="pstat"><b>${per(cnt.a)}</b><span>-ly adverbs / 1k</span></div><div class="pstat"><b>${per(cnt.p)}</b><span>was/were / 1k</span></div></div>
+   <h3 style="font:700 16px var(--serif);margin:14px 0 2px">Sentence rhythm</h3><div class="rhythm" aria-label="Sentence lengths in order">${bars}</div>
+   <div style="font-size:12px;color:var(--mut)">Each bar is one sentence, in order (first ${Math.min(160,lens.length)}). Black bars = over 35 words. Vary on purpose.</div>
+   ${issues.length?`<h3 style="font:700 16px var(--serif);margin:16px 0 2px">Flags</h3><ul class="issues">${issues.map(i=>`<li>${i}</li>`).join("")}</ul>`:`<p>No flags. Nice and clean.</p>`}
+   <h3 style="font:700 16px var(--serif);margin:16px 0 2px">Highlighted text</h3>
+   <div class="legend">${[["v","h-v","Old spelling"],["b","h-b","Bookism tag"],["f","h-f","Filter word"],["c","h-c","Crutch word"],["a","h-a","-ly adverb"],["p","h-p","was / were"]].map(l=>`<label><input type="checkbox" data-pf="${l[0]}" ${proof.on[l[0]]?"checked":""}><i class="${l[1]}"></i>${l[2]} (${cnt[l[0]]})</label>`).join("")}</div>
+   <div class="pout">${html}</div>`;
+}
+
+/* ═══════════ kindle preview ═══════════ */
+const SAMPLE="# Chapter One\n\nThe corridor smells like boiled grain and bad decisions, and I’m pretty sure half of those are mine. Smoke curls off my forearms. I tell it to behave. It doesn’t.\n\n“Odessa.” Sargon doesn’t look up. “You’re late.”\n\n“I’m *punctual*,” I say. “The clock’s early.”\n\nBehind me, somebody laughs and then thinks better of it. I file that away. Somebody always thinks better of it.\n\n* * *\n\nThe briefing room is cold. The floor is colder. I stand on it anyway, because sitting means admitting I’m tired.";
+function kDim(){const d=DEV[K.dev];const z=(PREF.zoom||100)/100;const aw=Math.max(220,Math.floor(Math.min(d.w,innerWidth/z-60)));return {w:aw,h:Math.round(d.h*aw/d.w)}}
+const DEV={paperwhite:{w:340,h:452,label:"Kindle Paperwhite"},phone:{w:300,h:560,label:"Phone (Kindle app)"},tablet:{w:440,h:570,label:"Tablet"}};
+const THEMES={white:["#ffffff","#111111"],sepia:["#e9e9e9","#2a2a2a"],dark:["#101010","#d6d6d6"],green:["#bdbdbd","#111111"]};
+const K=Object.assign({text:null,dev:"paperwhite",theme:"white",font:"Literata",size:18,lh:1.5,margin:24,justify:true,indent:true,page:0,pages:1},store.get("codex.kindle",{}));
+function kindleView(){
+  if(K.text==null)K.text=store.get("codex.kindleText",SAMPLE);
+  return `<div class="h2row"><h2>Kindle Preview</h2></div>
+  <p class="lead">Paste a chapter to see it as a paginated e-reader page. Use <code># Title</code> for a chapter heading, <code>* * *</code> for a scene break, and <code>*italics*</code>. Tap the left or right edge of the page, swipe, or use the arrow keys to turn pages.</p>
+  <div class="kwrap"><div>
+   <textarea class="ptext" id="ktext" style="min-height:300px" spellcheck="false">${esc(K.text)}</textarea>
+   <div class="kctl">
+    <label>Device<select id="kdev">${Object.entries(DEV).map(([k,v])=>`<option value="${k}" ${K.dev===k?"selected":""}>${v.label}</option>`).join("")}</select></label>
+    <label>Theme<select id="ktheme">${[["white","White"],["sepia","Light gray"],["dark","Black"],["green","Mid gray"]].map(t=>`<option value="${t[0]}" ${K.theme===t[0]?"selected":""}>${t[1]}</option>`).join("")}</select></label>
+    <label>Font<select id="kfont">${[["Literata","Literata (serif)"],["Georgia","Georgia (serif)"],["system-ui","Sans-serif"],["mono","JetBrains Mono"]].map(f=>`<option value="${f[0]}" ${K.font===f[0]?"selected":""}>${f[1]}</option>`).join("")}</select></label>
+    <label><span>Font size: <b id="ksizev">${K.size}</b>px</span><input type="range" id="ksize" min="13" max="28" value="${K.size}"></label>
+    <label><span>Line spacing: <b id="klhv">${K.lh}</b></span><input type="range" id="klh" min="1.2" max="2" step="0.05" value="${K.lh}"></label>
+    <label><span>Margins: <b id="kmv">${K.margin}</b>px</span><input type="range" id="kmargin" min="8" max="48" value="${K.margin}"></label>
+    <label><span><input type="checkbox" id="kjust" ${K.justify?"checked":""}> Justify text</span></label>
+    <label><span><input type="checkbox" id="kind" ${K.indent?"checked":""}> First-line indents</span></label>
+   </div>
+   <ul class="ktips"><li><b>Format the manuscript with styles,</b> not tabs or runs of spaces, so Kindle can reflow it.</li><li>Use <b>Heading 1</b> for chapter titles (builds a clickable table of contents) and a page break before each chapter.</li><li>Use a centered glyph or <code>* * *</code> for scene breaks, not blank lines.</li><li>Use real italics, not asterisks or underscores, in the final file.</li><li>Skip headers, footers, page numbers, text boxes and columns: e-readers reflow them.</li><li>Check the real thing in Amazon’s free <b>Kindle Previewer</b> before you publish.</li></ul>
+  </div>
+  <div class="kdev"><div class="kframe ${K.dev==="phone"?"phone":""}" id="kframe"><div class="kscreen" id="kscreen"><div class="kzone l" data-kturn="-1" title="Previous page"></div><div class="kzone r" data-kturn="1" title="Next page"></div><div class="kflow" id="kflow"></div></div></div>
+   <div class="kfoot"><span id="kloc"></span><span id="kpct"></span></div>
+   <div class="kbtns"><button class="btn" data-kturn="-1">← Prev</button><button class="btn" data-kturn="1">Next →</button></div>
+   <div style="font-size:12px;color:var(--mut)" id="kwc"></div></div></div>`;
+}
+function kParse(t){
+  return t.replace(/\r/g,"").split(/\n\s*\n/).map(b=>b.trim()).filter(Boolean).map((b,i,arr)=>{
+    if(/^#\s+/.test(b))return {h:b.replace(/^#\s+/,"")};
+    if(/^(\*\s*\*\s*\*|\*{3,}|-{3,}|—{3,}|#{1,}\s*)$/.test(b)||/^\*\s\*\s\*$/.test(b))return {sb:1};
+    return {p:b.replace(/\n/g," ")}});
+}
+function kRender(){
+  const d=kDim(),[bg,fg]=THEMES[K.theme],m=Math.min(K.margin,Math.floor(d.w/6));
+  const fr=$("#kframe");if(fr)fr.className="kframe"+(K.dev==="phone"?" phone":"");
+  const scr=$("#kscreen"),flow=$("#kflow");if(!scr)return;
+  scr.style.cssText=`width:${d.w}px;height:${d.h}px;background:${bg};color:${fg}`;
+  const fam=K.font==="mono"?'"JetBrains Mono",monospace':K.font==="Literata"?'"Literata",Georgia,serif':K.font==="Georgia"?"Georgia,serif":"system-ui,-apple-system,sans-serif";
+  const blocks=kParse(K.text||"");let prevBreak=true,html="";
+  blocks.forEach(b=>{
+    if(b.h){html+=`<h1>${fmt(b.h)}</h1>`;prevBreak=true}
+    else if(b.sb){html+=`<div class="sb">⁂</div>`;prevBreak=true}
+    else{html+=`<p class="${K.indent&&!prevBreak?"ind":""}">${fmt(b.p)}</p>`;prevBreak=false}});
+  flow.innerHTML=html;
+  flow.style.cssText=`width:${d.w-2*m}px;height:${d.h}px;padding:${m}px 0;margin-left:${m}px;column-width:${d.w-2*m}px;column-gap:${2*m}px;font:${K.size}px/${K.lh} ${fam};text-align:${K.justify?"justify":"left"};hyphens:auto;color:${fg}`;
+  flow.querySelectorAll("p,h1,.sb").forEach(e=>e.style.fontFamily="inherit");
+  requestAnimationFrame(()=>{
+    const pages=Math.max(1,Math.round((flow.scrollWidth+2*m)/(d.w))||1);K.pages=Math.max(1,Math.min(pages,999));
+    K.page=Math.min(K.page,K.pages-1);kShow();
+    const wc=(K.text.match(/[A-Za-z0-9’'\-]+/g)||[]).length;$("#kwc").textContent=wc+" words · "+K.pages+" screen"+(K.pages>1?"s":"")+" on this device setting";
+  });
+}
+function kShow(){
+  const d=kDim(),flow=$("#kflow");if(!flow)return;
+  flow.style.transform=`translateX(${-K.page*d.w}px)`;
+  $("#kloc").textContent="Page "+(K.page+1)+" of "+K.pages;$("#kpct").textContent=Math.round((K.page+1)/K.pages*100)+"%";
+}
+function kTurn(n){K.page=Math.max(0,Math.min(K.pages-1,K.page+n));kShow()}
+function kSave(){store.set("codex.kindle",{dev:K.dev,theme:K.theme,font:K.font,size:K.size,lh:K.lh,margin:K.margin,justify:K.justify,indent:K.indent});store.set("codex.kindleText",(K.text||"").slice(0,300000))}
+
+/* ═══════════ my codex ═══════════ */
+function mineView(){
+  const saved=CARDS.filter(c=>SAVED.has(c.id));
+  return `<div class="h2row"><h2>My Codex</h2></div><p class="lead">Add your own entries (a word set, a signature phrase, a rule for your book) and they’ll appear in search alongside everything else. Entries live in this browser only; use <b>Copy all</b> to keep a backup in your own notes.</p>
+  <form class="form" id="mform">
+   <label>Section<select name="cat">${Object.entries(SECTIONS).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select></label>
+   <label>Group (e.g. Heat, Kino, Magic)<input name="sub" placeholder="Group"></label>
+   <label class="wide">Title<input name="title" required placeholder="e.g. Words for Shimsha heat"></label>
+   <label class="wide">Words (separate with commas)<input name="words" placeholder="blister, shimmer, scour"></label>
+   <label>Example voice<select name="who"><option value="">None</option>${CHARS.map(c=>`<option>${c}</option>`).join("")}</select></label>
+   <label class="wide">Example line<textarea name="ex" rows="2" placeholder="Use *asterisks* for italics"></textarea></label>
+   <label class="wide">Note / rule<input name="tip"></label>
+   <div class="wide"><button class="btn pri" type="submit">Add card</button> <button class="btn" type="button" id="copyall">Copy all my cards as text</button></div>
+  </form>
+  <div class="count">${MINE.length} of your own · ${saved.length} saved in total</div>
+  ${saved.length?`<div class="grid">${saved.map(c=>cardHTML(c,{showSec:true})).join("")}</div>`:`<div class="empty">Save any card with ☆ and it will show up here. Your own cards are saved automatically.</div>`}`;
+}
+
+/* ═══════════ router / events ═══════════ */
+function render(){
+  const v=$("#view");renderBar();
+  $$("#tabs button").forEach(b=>b.setAttribute("aria-current",String(!state.q.trim()&&b.dataset.tab===state.tab)));
+  if(state.q.trim()){v.innerHTML=searchView();return}
+  const t=state.tab;
+  if(t==="start")v.innerHTML=startView();
+  else if(SECTIONS[t])v.innerHTML=cardsView(t);
+  else if(t==="voices")v.innerHTML=voicesView();
+  else if(t==="proof"){v.innerHTML=proofView();if(proof.text.trim())runProof()}
+  else if(t==="kindle"){v.innerHTML=kindleView();kRender();document.fonts&&document.fonts.ready.then(()=>{if(state.tab==="kindle")kRender()})}
+  else if(t==="mine")v.innerHTML=mineView();
+  applyPrefs();
+}
+function go(t){closeSheet();state.tab=t;store.set("codex.tab",t);state.q="";$("#q").value="";try{history.replaceState(null,"","#"+t)}catch(e){location.hash=t}render();window.scrollTo(0,0)}
+$("#tabs").innerHTML=TABS.map(t=>`<button type="button" data-tab="${t[0]}">${t[1]}</button>`).join("");
+$("#tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(b.dataset.tab)});
+let qt,rt;$("#q").addEventListener("input",e=>{clearTimeout(qt);qt=setTimeout(()=>{state.q=e.target.value;render()},120);clearTimeout(rt);rt=setTimeout(()=>{const q=e.target.value.trim().toLowerCase();if(q.length>2&&CARDS.some(c=>tokens(q).every(t=>c.hay.includes(t)))){RECENT=[q,...RECENT.filter(x=>x!==q)].slice(0,6);store.set("codex.recent",RECENT)}},1600)});
+$("#q").addEventListener("keydown",e=>{if(e.key==="Enter"){e.target.blur()}});
+document.addEventListener("keydown",e=>{
+  const tag=(document.activeElement||{}).tagName;
+  if(e.key==="/"&&tag!=="INPUT"&&tag!=="TEXTAREA"&&tag!=="SELECT"){e.preventDefault();$("#q").focus()}
+  else if(e.key==="Escape"&&state.q){state.q="";$("#q").value="";render()}
+  else if(state.tab==="kindle"&&!state.q&&tag!=="TEXTAREA"&&tag!=="INPUT"&&tag!=="SELECT"){if(e.key==="ArrowRight")kTurn(1);if(e.key==="ArrowLeft")kTurn(-1)}
+});
+/* ═══════════ preferences, bottom bar, sheets ═══════════ */
+const PREF=Object.assign({zoom:100,font:"mono",theme:"auto",roomy:false},store.get("codex.prefs",{}));
+const FONTS={mono:'"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace',sans:'system-ui,-apple-system,"Segoe UI",Roboto,sans-serif',serif:'"Literata",Georgia,serif'};
+function applyPrefs(){
+  const r=document.documentElement;
+  ["--serif","--read","--ui"].forEach(v=>r.style.setProperty(v,FONTS[PREF.font]||FONTS.mono));
+  if(PREF.theme==="auto")delete r.dataset.theme;else r.dataset.theme=PREF.theme;
+  [".top",".searchwrap","#tabs","#view"].forEach(sel=>{const el=$(sel);if(el)el.style.zoom=PREF.zoom/100});
+  document.body.style.lineHeight=PREF.roomy?"1.85":"";
+  $$(".ex .t,.card,.tip").forEach(e=>e.style.lineHeight=PREF.roomy?"1.9":"");
+  store.set("codex.prefs",PREF);
+}
+const BAR=[["lexicon","Lexicon","Aa"],["show","Show","◧"],["tags","Said","“ ”"],["dialogue","Talk","⋯"],["more","More","☰"]];
+function renderBar(){
+  $("#bar").innerHTML=BAR.map(b=>`<button type="button" data-bar="${b[0]}" aria-label="${b[0]==="more"?"More sections and settings":b[1]+" section"}"><b aria-hidden="true">${b[2]}</b>${b[1]}</button>`).join("");
+  $$("#bar button").forEach(b=>b.setAttribute("aria-current",String(!state.q.trim()&&b.dataset.bar===state.tab)));
+}
+let lastFocus=null;
+function openSheet(kind){
+  lastFocus=document.activeElement;const body=$("#sheetbody");
+  if(kind==="more"){
+    $("#sheettitle").textContent="All sections";
+    body.innerHTML=`<div class="mgrid">${TABS.map(t=>`<button type="button" data-tab="${t[0]}" aria-current="${t[0]===state.tab}">${t[1]}</button>`).join("")}</div><div class="set"><button class="btn" type="button" data-opensettings>Aa · Text size, font and theme</button></div>`;
+  }else{
+    $("#sheettitle").textContent="Settings";
+    const seg=(k,opts)=>`<div class="row">${opts.map(o=>`<button class="btn" type="button" data-pref="${k}" data-val="${o[0]}" aria-pressed="${String(PREF[k])===String(o[0])}">${o[1]}</button>`).join("")}</div>`;
+    body.innerHTML=`<div class="set"><b>Text size</b><div class="row"><button class="btn" type="button" data-zoom="-10" aria-label="Smaller text">A−</button><span aria-live="polite" id="zoomv" style="min-width:56px;text-align:center">${PREF.zoom}%</span><button class="btn" type="button" data-zoom="10" aria-label="Larger text">A+</button><button class="btn" type="button" data-zoom="0">Reset</button></div></div>
+    <div class="set"><b>Font</b>${seg("font",[["mono","Code (mono)"],["sans","Readable sans"],["serif","Book serif"]])}</div>
+    <div class="set"><b>Theme</b>${seg("theme",[["auto","Match device"],["light","Light"],["dark","Dark"]])}</div>
+    <div class="set"><b>Line spacing</b>${seg("roomy",[["false","Normal"],["true","Roomy"]])}</div>
+    <div class="set"><b>Install on your phone</b><span style="font-size:14px;color:var(--mut)">Open this page in your phone’s browser and use Share → Add to Home Screen to keep it one tap away.</span></div>`;
+  }
+  $("#sheet").hidden=false;document.body.style.overflow="hidden";
+  const f=$("#sheet button");if(f)f.focus();
+}
+function closeSheet(){if($("#sheet").hidden)return;$("#sheet").hidden=true;document.body.style.overflow="";if(lastFocus&&lastFocus.focus)try{lastFocus.focus()}catch(e){}}
+$("#sheet").addEventListener("click",e=>{
+  const t=e.target;let el;
+  if(t.id==="sheet"||t.id==="sheetclose"){closeSheet();return}
+  if(t.closest("[data-opensettings]")){openSheet("settings");return}
+  if(el=t.closest("[data-tab]")){go(el.dataset.tab);return}
+  if(el=t.closest("[data-zoom]")){const d=+el.dataset.zoom;PREF.zoom=d===0?100:Math.max(80,Math.min(160,PREF.zoom+d));$("#zoomv").textContent=PREF.zoom+"%";applyPrefs();if(state.tab==="kindle")kRender();return}
+  if(el=t.closest("[data-pref]")){const k=el.dataset.pref;PREF[k]=k==="roomy"?el.dataset.val==="true":el.dataset.val;applyPrefs();$$("[data-pref="+k+"]").forEach(b=>b.setAttribute("aria-pressed",String(String(PREF[k])===b.dataset.val)))}
+});
+$("#sheet").addEventListener("keydown",e=>{
+  if(e.key==="Escape"){closeSheet();return}
+  if(e.key==="Tab"){const f=$$("#sheet button");if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}
+});
+$("#bar").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.bar==="more")openSheet("more");else go(b.dataset.bar)});
+$("#setbtn").addEventListener("click",()=>openSheet("settings"));
+$("#homebtn").addEventListener("click",()=>go("start"));
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches('[role=button][data-copy]')){e.preventDefault();copy(e.target.dataset.copy)}});
+
+$("#view").addEventListener("click",e=>{
+  const t=e.target;let el;
+  if(el=t.closest("[data-star]")){const id=el.closest(".card").dataset.id;SAVED.has(id)?SAVED.delete(id):SAVED.add(id);store.set("codex.saved",[...SAVED]);el.classList.toggle("on");el.textContent=SAVED.has(id)?"★":"☆";el.setAttribute("aria-pressed",String(SAVED.has(id)));toast(SAVED.has(id)?"Saved":"Removed");if(state.tab==="mine"&&!state.q)render();return}
+  if(el=t.closest("[data-del]")){const id=el.closest(".card").dataset.id;MINE=MINE.filter(c=>c.id!==id);SAVED.delete(id);store.set("codex.mine",MINE);store.set("codex.saved",[...SAVED]);buildCards();render();return}
+  if(el=t.closest("[data-copy]")){copy(el.dataset.copy);return}
+  if(el=t.closest("[data-sub]")){state.sub[state.tab]=el.dataset.sub;render();return}
+  if(el=t.closest("[data-who]")){state.who=el.dataset.who;render();return}
+  if(el=t.closest("[data-saved]")){state.savedOnly=!state.savedOnly;render();return}
+  if(el=t.closest("[data-go]")){go(el.dataset.go);return}
+  if(el=t.closest("[data-q]")){$("#q").value=el.dataset.q;state.q=el.dataset.q;render();return}
+  if(t.id==="sparkbtn"){$("#sparkbox").innerHTML=sparkHTML();return}
+  if(el=t.closest("[data-vmode]")){state.voiceMode=el.dataset.vmode;render();return}
+  if(el=t.closest("[data-voice]")){state.voice=el.dataset.voice;render();return}
+  if(el=t.closest("[data-prompt]")){state.prompt=+el.dataset.prompt;render();return}
+  if(el=t.closest("[data-guess]")){if(quiz.answered)return;quiz.answered=true;quiz.pick=el.dataset.guess;quiz.total++;if(quiz.pick===quiz.cur.c)quiz.right++;render();return}
+  if(t.closest("[data-nextq]")){newQuiz();render();return}
+  if(t.id==="prun"){runProof();return}
+  if(t.id==="pclear"){$("#ptext").value="";proof.text="";store.set("codex.proofText","");$("#presult").innerHTML="";return}
+  if(el=t.closest("[data-kturn]")){kTurn(+el.dataset.kturn);return}
+  if(t.id==="copyall"){copy(MINE.map(c=>c.title+"\n"+(c.tiers.map(x=>x[1].join(", ")).join("\n"))+"\n"+c.ex.map(x=>x[1]).join("\n")+(c.tip?"\n"+c.tip:"")).join("\n\n")||"(no cards yet)");return}
+});
+$("#view").addEventListener("change",e=>{
+  const t=e.target;
+  if(t.dataset.pf){proof.on[t.dataset.pf]=t.checked;runProof();return}
+  if(t.id==="kdev"){K.dev=t.value;K.page=0}else if(t.id==="ktheme")K.theme=t.value;else if(t.id==="kfont")K.font=t.value;else if(t.id==="kjust")K.justify=t.checked;else if(t.id==="kind")K.indent=t.checked;else return;
+  kSave();kRender();
+});
+$("#view").addEventListener("input",e=>{
+  const t=e.target;
+  if(t.id==="ktext"){K.text=t.value;K.page=0;clearTimeout(kRender._t);kRender._t=setTimeout(()=>{kSave();kRender()},250)}
+  else if(t.id==="ksize"){K.size=+t.value;$("#ksizev").textContent=K.size;kSave();kRender()}
+  else if(t.id==="klh"){K.lh=+t.value;$("#klhv").textContent=K.lh;kSave();kRender()}
+  else if(t.id==="kmargin"){K.margin=+t.value;$("#kmv").textContent=K.margin;kSave();kRender()}
+});
+$("#view").addEventListener("submit",e=>{
+  if(e.target.id!=="mform")return;e.preventDefault();
+  const f=new FormData(e.target);const title=(f.get("title")||"").trim();if(!title)return;
+  const words=(f.get("words")||"").split(",").map(s=>s.trim()).filter(Boolean);
+  const exl=(f.get("ex")||"").trim();const who=f.get("who");
+  const card={id:"my-"+Date.now(),cat:f.get("cat"),sub:(f.get("sub")||"My notes").trim(),title,tiers:words.length?[["Words",words]]:[],ex:exl?[[who||"Note",exl]]:[],tip:(f.get("tip")||"").trim()};
+  MINE.push(card);store.set("codex.mine",MINE);buildCards();toast("Card added");render();
+});
+window.addEventListener("resize",()=>{if(state.tab==="kindle"&&!state.q){clearTimeout(window._rs);window._rs=setTimeout(kRender,200)}});
+{let sx=0,sy=0;document.addEventListener("touchstart",e=>{if(e.target.closest&&e.target.closest("#kscreen")){sx=e.touches[0].clientX;sy=e.touches[0].clientY}else sx=0},{passive:true});
+document.addEventListener("touchend",e=>{if(!sx)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.5)kTurn(dx<0?1:-1);sx=0},{passive:true})}
+window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(TABS.some(t=>t[0]===h)&&h!==state.tab){state.tab=h;state.q="";$("#q").value="";render()}});
+{const h=location.hash.slice(1),last=store.get("codex.tab","start");state.tab=TABS.some(t=>t[0]===h)?h:(TABS.some(t=>t[0]===last)?last:"start")}
+render();
+</script>
+</body>
+</html>
