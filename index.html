@@ -69,7 +69,7 @@ main#view:focus{outline:none}main#view{max-width:1180px;margin:0 auto;padding:18
 .w.t0{background:color-mix(in srgb,var(--t0) 13%,var(--panel));border-color:color-mix(in srgb,var(--t0) 45%,var(--line))}.w.t1{background:color-mix(in srgb,var(--t1) 14%,var(--panel));border-color:color-mix(in srgb,var(--t1) 45%,var(--line))}.w.t2{background:color-mix(in srgb,var(--t2) 13%,var(--panel));border-color:color-mix(in srgb,var(--t2) 45%,var(--line))}.w.t3{background:color-mix(in srgb,var(--t3) 13%,var(--panel));border-color:color-mix(in srgb,var(--t3) 45%,var(--line))}
 .tip{border-left-color:var(--acc,var(--gold))!important;background:color-mix(in srgb,var(--acc,var(--gold)) 8%,transparent)!important}
 .brand h1 span{color:var(--a-lexicon)!important}
-.tile[data-go=lexicon]{border-top:4px solid var(--a-lexicon)}.tile[data-go=playbook]{border-top:4px solid var(--a-playbook)}.tile[data-go=tags]{border-top:4px solid var(--a-tags)}.tile[data-go=show]{border-top:4px solid var(--a-show)}.tile[data-go=conflict]{border-top:4px solid var(--a-conflict)}.tile[data-go=craft]{border-top:4px solid var(--a-craft)}.tile[data-go=dialogue]{border-top:4px solid var(--a-dialogue)}.tile[data-go=canon]{border-top:4px solid var(--a-canon)}.tile[data-go=book]{border-top:4px solid var(--a-book)}.tile[data-go=voices]{border-top:4px solid var(--ula)}.tile[data-go=proof]{border-top:4px solid var(--x)}.tile[data-go=kindle]{border-top:4px solid var(--naqia)}.tile[data-go=mine]{border-top:4px solid var(--hassan)}
+.tile[data-go=lexicon]{border-top:4px solid var(--a-lexicon)}.tile[data-go=playbook]{border-top:4px solid var(--a-playbook)}.tile[data-go=tags]{border-top:4px solid var(--a-tags)}.tile[data-go=show]{border-top:4px solid var(--a-show)}.tile[data-go=conflict]{border-top:4px solid var(--a-conflict)}.tile[data-go=craft]{border-top:4px solid var(--a-craft)}.tile[data-go=dialogue]{border-top:4px solid var(--a-dialogue)}.tile[data-go=canon]{border-top:4px solid var(--a-canon)}.tile[data-go=book]{border-top:4px solid var(--a-book)}.tile[data-go=voices]{border-top:4px solid var(--ula)}.tile[data-go=lab]{border-top:4px solid var(--kino)}.tile[data-go=proof]{border-top:4px solid var(--x)}.tile[data-go=kindle]{border-top:4px solid var(--naqia)}.tile[data-go=mine]{border-top:4px solid var(--hassan)}
 .card .sec{color:var(--mut)}
 .card .meta{display:flex;align-items:center;gap:8px;margin-bottom:4px}
 .card .sub{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-weight:600}
@@ -147,6 +147,13 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
 </style>
 <style>
 .ptext{width:100%;min-height:220px;border:1.5px solid var(--line);border-radius:12px;background:var(--panel);padding:12px 14px;font-family:var(--read);font-size:14px;line-height:1.6;resize:vertical}
+
+.lbox{border:1.5px solid var(--line);border-radius:12px;background:var(--panel);padding:12px 14px;margin:12px 0;border-left:5px solid var(--acc,var(--a-lexicon))}
+.lbox .lhead{font-weight:700;font-size:14px;margin-bottom:4px}.lbox .lhead .lw{background:var(--mark);padding:0 6px;border-radius:4px}.lbox small.m{color:var(--mut);font-weight:400}
+.lbox .w.hit{outline:2px solid var(--ink)}.lbox .lopen{margin-top:6px}
+.lprev{border:1.5px dashed var(--line);border-radius:12px;padding:12px 14px;font-family:var(--read);font-size:15px;line-height:1.8;background:var(--panel);margin:8px 0}
+.lprev .lh{background:var(--mark);border-bottom:2px solid var(--gold);border-radius:3px;cursor:pointer}
+.lsel{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0;font-size:13px}.lsel select{font:inherit;padding:6px 8px;border:1.5px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
 .ptext:focus{outline:none;border-color:var(--gold)}
 .pstats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:12px 0}
 .pstat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 11px}
@@ -257,7 +264,7 @@ const rxEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const CHARS=["Kino","Laith","Hassan","Ula","X","Naqia"];
 const SECTIONS={book:"From Your Book",lexicon:"Lexicon",playbook:"Scene Playbooks",tags:"Said & Tags",show:"Show, Don’t Tell",conflict:"Conflict",craft:"Grammar & Craft",dialogue:"Dialogue",canon:"Series Canon"};
-const TABS=[["start","Hub"],["book","From Your Book"],["lexicon","Lexicon"],["tags","Said & Tags"],["show","Show, Don’t Tell"],["conflict","Conflict"],["craft","Grammar & Craft"],["dialogue","Dialogue"],["playbook","Scene Playbooks"],["voices","Voice Cards"],["canon","Series Canon"],["proof","Proof Pass"],["kindle","Kindle Preview"],["mine","My Codex"]];
+const TABS=[["start","Hub"],["book","From Your Book"],["lexicon","Lexicon"],["tags","Said & Tags"],["show","Show, Don’t Tell"],["conflict","Conflict"],["craft","Grammar & Craft"],["dialogue","Dialogue"],["playbook","Scene Playbooks"],["voices","Voice Cards"],["canon","Series Canon"],["lab","Sentence Lab"],["proof","Proof Pass"],["kindle","Kindle Preview"],["mine","My Codex"]];
 const DESC={
  lexicon:"A thesaurus built around your senses and feelings. Each card replaces a plain word with graded alternatives, then shows it in your characters’ voices. Tap a word to copy it; tap an example to copy the line.",
  tags:"Alternatives to he said / she said / I said, action beats, and dialogue punctuation. Your chapters are first person present, so the examples use “I say.”",
@@ -359,6 +366,7 @@ function startView(){
     ${tile("playbook","Scene Playbooks","Intimacy, anger and yelling, fear and screaming, multi-POV and gender.",n("playbook")+" cards")}
     ${tile("voices","Voice Cards","Six POV profiles, a side-by-side comparison, and a guess-the-POV quiz.","6 voices")}
     ${tile("canon","Series Canon","Spelling sheet, rules, world, continuity watchlist.",n("canon")+" cards")}
+    ${tile("lab","Sentence Lab","Type a sentence: finds lexicon words and offers alternatives you can swap in.","Interactive")}
     ${tile("proof","Proof Pass","Paste a passage: flags old spellings, filter words, adverbs, rhythm.","Interactive")}
     ${tile("kindle","Kindle Preview","See your text as a paginated e-reader page.","Interactive")}
     ${tile("mine","My Codex","Your saved cards and your own entries.",SAVED.size+MINE.length+" items")}
@@ -459,6 +467,74 @@ function runProof(){
    <div class="pout">${html}</div>`;
 }
 
+
+/* ═══════════ sentence lab ═══════════ */
+const LAB={text:store.get("codex.labText",""),pov:store.get("codex.labPov","")};
+const LABTRIG=[["Fear",["afraid","scared","terrified","frightened","fearful","scary","panic","panicked","nervous","terror"]],["Anger",["angry","mad","furious","irritated","annoyed","livid","rage","pissed","enraged"]],["Grief",["sad","sadness","mourn","mourning","sorrow","upset","grieving"]],["Joy",["happy","glad","delighted","relieved","relief","joyful"]],["Exhaustion",["tired","sleepy","weary","exhausted","drained"]],["Walk",["walked","walk","walking","went","ran","moved","stepped","strode","hurried","crept"]],["Look",["looked","look","looking","saw","see","glanced","glance","stared","stare","watched","watch","gazed"]],["Smell",["smelled","smelt","smell","scent","odor"]],["Sound",["heard","hear","noise","loud","sound","voice"]],["Think",["thought","think","wondered","wonder","considered"]],["Notice",["noticed","notice","realized","realised","recognized","spotted","identified"]],["Remember",["remembered","remember","recalled","recall"]],["Decide",["decided","decide","chose","resolved"]],["Touch",["touched","touch","stroked","brushed"]],["Pain",["hurt","hurts","ache","aching","painful","sore","stung","pain"]],["Press",["pressed","pushed","squeezed","grabbed","gripped","held","push","squeeze"]],["Hot",["hot","warm","heat","heated","burning","sweaty"]],["Cold",["cold","chilly","freezing","chill","icy"]],["Desire",["want","wanted","attracted","attractive","desire","lust","craving"]],["Shame",["ashamed","shame","guilty","humiliated"]],["Embarrassment",["embarrassed","embarrassing","flustered","blushed","blushing"]],["Jealousy",["jealous","envy","envious","possessive"]],["Tenderness",["love","loved","fond","tender","adore","adored"]],["Light",["bright","dark","dim","glow","glowed","shone","gleamed","shiny"]],["Taste",["tasted","taste","flavor","bitter","sweet"]],["Fight",["punched","hit","kicked","dodged","blocked","struck","swung"]],["“I said”",["said","says","asked","replied","answered","whispered","shouted","yelled","muttered","snapped","say"]],["Words for verbal",["argued","argument","fought","quarreled"]],["Tension",["tense","tension"]]];
+let LABIDX=null;
+function labBuild(){
+  LABIDX={trig:{},tier:{}};
+  const pool=CARDS.filter(c=>["lexicon","tags","conflict"].includes(c.cat)&&c.tiers.length);
+  LABTRIG.forEach(([key,ws])=>{
+    const k=key.toLowerCase();const card=pool.find(c=>c.title.toLowerCase().replace(/[“”"]/g,m=>m==='"'?'':m).startsWith(k.replace(/[“”]/g,m=>m)));
+    if(card)ws.forEach(w=>{(LABIDX.trig[w]=LABIDX.trig[w]||[]).push(card)})});
+  pool.forEach(c=>c.tiers.forEach((t,ti)=>t[1].forEach(w=>{if(/^[a-z’'-]{4,}$/i.test(w)){const k=w.toLowerCase();(LABIDX.tier[k]=LABIDX.tier[k]||[]).push([c,ti])}})));
+}
+function labStems(w){
+  const o=[w];
+  if(w.endsWith("ies"))o.push(w.slice(0,-3)+"y");
+  if(w.endsWith("es"))o.push(w.slice(0,-2));
+  if(w.endsWith("s"))o.push(w.slice(0,-1));
+  if(w.endsWith("ed")){o.push(w.slice(0,-2),w.slice(0,-1));const b=w.slice(0,-2);if(b.length>2&&b[b.length-1]===b[b.length-2])o.push(b.slice(0,-1))}
+  if(w.endsWith("ing")){const b=w.slice(0,-3);o.push(b,b+"e");if(b.length>2&&b[b.length-1]===b[b.length-2])o.push(b.slice(0,-1))}
+  if(w.endsWith("ly"))o.push(w.slice(0,-2));
+  return o;
+}
+function labView(){
+  return `<div class="h2row"><h2>Sentence Lab</h2></div>
+  <p class="lead">Type or paste one sentence (or a short passage). The Lab finds the words that belong to a Codex card, shows the alternatives from that card, and flags filter words, crutches and -ly adverbs. Tap an alternative to swap it into your sentence. Adjust the tense or the grammar after a swap.</p>
+  <textarea class="ptext" id="ltext" style="min-height:110px" placeholder="e.g. I looked at him and felt really angry, so I said nothing." spellcheck="false">${esc(LAB.text)}</textarea>
+  <div class="lsel"><label>Show examples from <select id="lpov"><option value="">Any narrator</option>${CHARS.map(c=>`<option ${LAB.pov===c?"selected":""}>${c}</option>`).join("")}</select></label>
+   <button class="btn pri" id="lrun" type="button">Analyze</button> <button class="btn" id="lclear" type="button">Clear</button> <button class="btn" id="lcopy" type="button">Copy sentence</button></div>
+  <div id="lresult" aria-live="polite"></div>`;
+}
+function runLab(){
+  const ta=$("#ltext");if(!ta)return;const text=ta.value;LAB.text=text;store.set("codex.labText",text.slice(0,20000));
+  const out=$("#lresult");if(!text.trim()){out.innerHTML="";return}
+  if(!LABIDX)labBuild();
+  const toks=text.match(/[A-Za-z’'\-]+|[^A-Za-z’'\-]+/g)||[];
+  const hits=[],seen=new Set(),flags=[];
+  toks.forEach((t,i)=>{
+    if(!/[A-Za-z]/.test(t))return;const l=t.toLowerCase().replace(/’/g,"'");
+    const st=labStems(l);let found=null;
+    for(const s of st){if(LABIDX.trig[s]){found={cards:LABIDX.trig[s].map(c=>[c,-1]),how:"trig"};break}}
+    if(!found){for(const s of st){if(LABIDX.tier[s]){found={cards:LABIDX.tier[s],how:"tier",stem:s};break}}}
+    if(found){const c0=found.cards[0];const key=c0[0].id;if(!seen.has(key)||found.how==="trig"&&false){seen.add(key);hits.push({i,t,card:c0[0],ti:c0[1],how:found.how,stem:found.stem||l})}}
+    if(BOOK.has(l))flags.push(`“${t}”: bookism. Try “I say”, a beat, or a stronger line.`);
+    else if(FILTERW.has(l))flags.push(`“${t}”: filter word. In deep first person, can you cut it and show the thing directly?`);
+    else if(CRUTCH.has(l))flags.push(`“${t}”: crutch word. Cut it, or make the next word stronger.`);
+    else if(l.length>4&&l.endsWith("ly")&&!LYOK.has(l))flags.push(`“${t}”: -ly adverb. Try a stronger verb.`);
+    else if(VARIANTS[t])flags.push(`“${t}”: old spelling. Canon: ${VARIANTS[t]}.`)});
+  const hitIdx=new Set(hits.map(h=>h.i));
+  const prev=toks.map((t,i)=>hitIdx.has(i)?`<span class="lh" title="Lexicon match">${esc(t)}</span>`:esc(t)).join("");
+  const card=h=>{
+    const c=h.card;let ex=c.ex.find(e=>LAB.pov&&charOf(e[0])===LAB.pov);if(!ex&&!LAB.pov)ex=c.ex[0];
+    const lab=ex?String(ex[0]).split(" · "):[];
+    return `<div class="lbox" data-cat="${c.cat}"><div class="lhead"><span class="lw">${esc(h.t)}</span> → ${esc(c.title)} <small class="m">· ${esc(SECTIONS[c.cat])}${h.how==="tier"?" · already a Codex word, so here is its ladder":""}</small></div>
+     ${c.tiers.map((t,ti)=>`<div class="tier t${Math.min(ti,3)}"><span class="tl">${esc(t[0])}</span><span class="words">${t[1].map(w=>`<button type="button" class="w t${Math.min(ti,3)}${w.toLowerCase()===h.stem?" hit":""}" data-labswap="${esc(w)}" data-labi="${h.i}" title="Swap into your sentence">${esc(w)}</button>`).join("")}</span></div>`).join("")}
+     ${ex?`<div class="exs"><div class="ex ${labClass(ex[0])}" data-copy="${esc(ex[1])}" role="button" tabindex="0" title="Tap to copy"><span class="lab">${esc(lab[0])}${lab.length>1?"<small>"+esc(lab.slice(1).join(" · "))+"</small>":""}</span><span class="t">${fmt(ex[1])}</span></div></div>`:(LAB.pov?`<div class="tip">No ${esc(LAB.pov)} line on this card yet. Try “Any narrator”.</div>`:"")}
+     <button type="button" class="btn lopen" data-q="${esc(c.title)}">Open full card</button></div>`};
+  out.innerHTML=`<h3 style="font:700 16px var(--serif);margin:14px 0 2px">Your sentence</h3><div class="lprev">${prev}</div>
+   ${hits.length?`<h3 style="font:700 16px var(--serif);margin:14px 0 2px">Lexicon matches (${hits.length})</h3>${hits.slice(0,10).map(card).join("")}${hits.length>10?`<p class="lead">Showing the first 10. Run shorter chunks for the rest.</p>`:""}`:`<p style="margin:12px 0">No lexicon words found in this text. Try a plainer verb or feeling word (looked, angry, said, walked), or search the Codex above.</p>`}
+   ${flags.length?`<h3 style="font:700 16px var(--serif);margin:16px 0 2px">Flags</h3><ul class="issues">${flags.slice(0,12).map(f=>`<li>${esc(f)}</li>`).join("")}</ul>`:""}`;
+}
+function labSwap(i,w){
+  const ta=$("#ltext");const toks=ta.value.match(/[A-Za-z’'\-]+|[^A-Za-z’'\-]+/g)||[];
+  const old=toks[i];if(old==null)return;
+  toks[i]=/^[A-Z]/.test(old)?w.charAt(0).toUpperCase()+w.slice(1):w;
+  ta.value=toks.join("");runLab();toast("Swapped. Check tense and grammar.");
+}
+
 /* ═══════════ kindle preview ═══════════ */
 const SAMPLE="# Chapter One\n\nThe corridor smells like boiled grain and bad decisions, and I’m pretty sure half of those are mine. Smoke curls off my forearms. I tell it to behave. It doesn’t.\n\n“Odessa.” Sargon doesn’t look up. “You’re late.”\n\n“I’m *punctual*,” I say. “The clock’s early.”\n\nBehind me, somebody laughs and then thinks better of it. I file that away. Somebody always thinks better of it.\n\n* * *\n\nThe briefing room is cold. The floor is colder. I stand on it anyway, because sitting means admitting I’m tired.";
 function kDim(){const d=DEV[K.dev];const z=(PREF.zoom||100)/100;const aw=Math.max(220,Math.floor(Math.min(d.w,innerWidth/z-60)));return {w:aw,h:Math.round(d.h*aw/d.w)}}
@@ -549,6 +625,7 @@ function render(){
   if(t==="start")v.innerHTML=startView();
   else if(SECTIONS[t])v.innerHTML=cardsView(t);
   else if(t==="voices")v.innerHTML=voicesView();
+  else if(t==="lab"){v.innerHTML=labView();if(LAB.text.trim())runLab()}
   else if(t==="proof"){v.innerHTML=proofView();if(proof.text.trim())runProof()}
   else if(t==="kindle"){v.innerHTML=kindleView();kRender();document.fonts&&document.fonts.ready.then(()=>{if(state.tab==="kindle")kRender()})}
   else if(t==="mine")v.innerHTML=mineView();
@@ -634,6 +711,10 @@ $("#view").addEventListener("click",e=>{
   if(el=t.closest("[data-prompt]")){state.prompt=+el.dataset.prompt;render();return}
   if(el=t.closest("[data-guess]")){if(quiz.answered)return;quiz.answered=true;quiz.pick=el.dataset.guess;quiz.total++;if(quiz.pick===quiz.cur.c)quiz.right++;render();return}
   if(t.closest("[data-nextq]")){newQuiz();render();return}
+  if(t.id==="lrun"){runLab();return}
+  if(t.id==="lclear"){$("#ltext").value="";LAB.text="";store.set("codex.labText","");$("#lresult").innerHTML="";return}
+  if(t.id==="lcopy"){copy($("#ltext").value);return}
+  if(el=t.closest("[data-labswap]")){labSwap(+el.dataset.labi,el.dataset.labswap);return}
   if(t.id==="prun"){runProof();return}
   if(t.id==="pclear"){$("#ptext").value="";proof.text="";store.set("codex.proofText","");$("#presult").innerHTML="";return}
   if(el=t.closest("[data-kturn]")){kTurn(+el.dataset.kturn);return}
@@ -641,12 +722,14 @@ $("#view").addEventListener("click",e=>{
 });
 $("#view").addEventListener("change",e=>{
   const t=e.target;
+  if(t.id==="lpov"){LAB.pov=t.value;store.set("codex.labPov",t.value);runLab();return}
   if(t.dataset.pf){proof.on[t.dataset.pf]=t.checked;runProof();return}
   if(t.id==="kdev"){K.dev=t.value;K.page=0}else if(t.id==="ktheme")K.theme=t.value;else if(t.id==="kfont")K.font=t.value;else if(t.id==="kjust")K.justify=t.checked;else if(t.id==="kind")K.indent=t.checked;else return;
   kSave();kRender();
 });
 $("#view").addEventListener("input",e=>{
   const t=e.target;
+  if(t.id==="ltext"){clearTimeout(runLab._t);runLab._t=setTimeout(runLab,350);return}
   if(t.id==="ktext"){K.text=t.value;K.page=0;clearTimeout(kRender._t);kRender._t=setTimeout(()=>{kSave();kRender()},250)}
   else if(t.id==="ksize"){K.size=+t.value;$("#ksizev").textContent=K.size;kSave();kRender()}
   else if(t.id==="klh"){K.lh=+t.value;$("#klhv").textContent=K.lh;kSave();kRender()}
